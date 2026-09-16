@@ -3,18 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Interface de Maintenance Avancée - QCM</title>
+    <title>Interface de Maintenance - Niveau EXPERT</title>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-base: #03040b;
-            --panel-bg: rgba(9, 14, 23, 0.85);
-            --neon-cyan: #00f3ff;
-            --neon-magenta: #bc13fe;
+            --bg-base: #050101;
+            --panel-bg: rgba(20, 5, 5, 0.9);
+            --neon-primary: #ff2a5f; /* Rouge/Rose Expert */
+            --neon-secondary: #ffb800; /* Or/Orange */
             --neon-green: #00ff66;
             --neon-red: #ff0055;
-            --text-main: #e0e6ed;
-            --text-dim: #738496;
+            --text-main: #f0e6e6;
+            --text-dim: #967373;
         }
 
         body {
@@ -23,8 +23,8 @@
             font-family: 'Rajdhani', sans-serif;
             background-color: var(--bg-base);
             background-image: 
-                radial-gradient(circle at 15% 50%, rgba(0, 243, 255, 0.08), transparent 25%),
-                radial-gradient(circle at 85% 30%, rgba(188, 19, 254, 0.08), transparent 25%);
+                radial-gradient(circle at 15% 50%, rgba(255, 42, 95, 0.08), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(255, 184, 0, 0.08), transparent 25%);
             color: var(--text-main);
             height: 100vh;
             display: flex;
@@ -38,34 +38,33 @@
             content: '';
             position: absolute;
             top: 0; left: 0; right: 0; bottom: 0;
-            background: linear-gradient(rgba(0, 243, 255, 0.03) 1px, transparent 1px),
-                        linear-gradient(90deg, rgba(0, 243, 255, 0.03) 1px, transparent 1px);
-            background-size: 30px 30px;
+            background: linear-gradient(rgba(255, 42, 95, 0.04) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255, 42, 95, 0.04) 1px, transparent 1px);
+            background-size: 40px 40px;
             z-index: -1;
             pointer-events: none;
         }
 
         .hud-container {
-            width: 90%;
-            max-width: 900px;
+            width: 95%;
+            max-width: 1000px;
             height: 85vh;
             background: var(--panel-bg);
-            border: 1px solid rgba(0, 243, 255, 0.3);
-            border-radius: 15px;
-            box-shadow: 0 0 30px rgba(0, 243, 255, 0.1), inset 0 0 20px rgba(0, 243, 255, 0.05);
-            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 42, 95, 0.4);
+            border-radius: 10px;
+            box-shadow: 0 0 40px rgba(255, 42, 95, 0.15), inset 0 0 20px rgba(255, 184, 0, 0.05);
+            backdrop-filter: blur(12px);
             display: flex;
             flex-direction: column;
             position: relative;
             overflow: hidden;
         }
 
-        /* Décorations HUD */
         .hud-corner {
             position: absolute;
-            width: 30px;
-            height: 30px;
-            border: 2px solid var(--neon-cyan);
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--neon-secondary);
         }
         .hud-corner.tl { top: -1px; left: -1px; border-right: none; border-bottom: none; }
         .hud-corner.tr { top: -1px; right: -1px; border-left: none; border-bottom: none; }
@@ -74,7 +73,7 @@
 
         header {
             padding: 20px 30px;
-            border-bottom: 1px solid rgba(0, 243, 255, 0.2);
+            border-bottom: 1px solid rgba(255, 42, 95, 0.3);
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -88,38 +87,38 @@
         }
 
         h1 {
-            font-size: 1.5rem;
-            color: var(--neon-cyan);
-            text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+            font-size: 1.6rem;
+            color: var(--neon-primary);
+            text-shadow: 0 0 12px rgba(255, 42, 95, 0.6);
         }
 
         .progress-container {
-            width: 200px;
-            height: 10px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 5px;
+            width: 250px;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 4px;
             overflow: hidden;
-            box-shadow: inset 0 0 5px #000;
+            box-shadow: inset 0 0 8px #000;
         }
 
         .progress-bar {
             height: 100%;
             width: 0%;
-            background: var(--neon-cyan);
-            box-shadow: 0 0 10px var(--neon-cyan);
-            transition: width 0.4s ease;
+            background: var(--neon-primary);
+            box-shadow: 0 0 12px var(--neon-primary);
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .stats {
-            font-size: 1.1rem;
-            color: var(--neon-magenta);
+            font-size: 1.2rem;
+            color: var(--neon-secondary);
             font-weight: 600;
-            text-shadow: 0 0 8px rgba(188, 19, 254, 0.5);
+            text-shadow: 0 0 8px rgba(255, 184, 0, 0.5);
         }
 
         main {
             flex: 1;
-            padding: 30px;
+            padding: 40px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
@@ -129,7 +128,7 @@
             display: none;
             flex-direction: column;
             height: 100%;
-            animation: fadeIn 0.5s ease forwards;
+            animation: fadeIn 0.4s ease forwards;
         }
 
         .screen.active {
@@ -137,54 +136,56 @@
         }
 
         .question-text {
-            font-size: 1.4rem;
-            margin-bottom: 30px;
-            line-height: 1.4;
+            font-size: 1.45rem;
+            margin-bottom: 35px;
+            line-height: 1.5;
             color: #fff;
-            border-left: 4px solid var(--neon-magenta);
-            padding-left: 15px;
+            border-left: 4px solid var(--neon-secondary);
+            padding-left: 20px;
+            text-shadow: 0 0 2px rgba(255,255,255,0.2);
         }
 
         .options-grid {
             display: flex;
             flex-direction: column;
-            gap: 15px;
+            gap: 12px;
         }
 
         .option-btn {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(0, 243, 255, 0.2);
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 42, 95, 0.2);
             color: var(--text-main);
             font-family: 'Rajdhani', sans-serif;
             font-size: 1.2rem;
-            padding: 15px 20px;
+            padding: 16px 20px;
             text-align: left;
-            border-radius: 8px;
+            border-radius: 6px;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.25s ease;
             position: relative;
             overflow: hidden;
         }
 
         .option-btn:hover {
-            background: rgba(0, 243, 255, 0.1);
-            border-color: var(--neon-cyan);
-            box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
-            transform: translateX(10px);
+            background: rgba(255, 42, 95, 0.08);
+            border-color: var(--neon-primary);
+            box-shadow: 0 0 15px rgba(255, 42, 95, 0.3);
+            transform: translateX(8px);
         }
 
         .option-btn.correct {
-            background: rgba(0, 255, 102, 0.15);
+            background: rgba(0, 255, 102, 0.1);
             border-color: var(--neon-green);
             color: #fff;
-            box-shadow: 0 0 20px rgba(0, 255, 102, 0.4);
+            box-shadow: 0 0 20px rgba(0, 255, 102, 0.3);
         }
 
         .option-btn.wrong {
-            background: rgba(255, 0, 85, 0.15);
+            background: rgba(255, 0, 85, 0.1);
             border-color: var(--neon-red);
             color: #fff;
-            box-shadow: 0 0 20px rgba(255, 0, 85, 0.4);
+            box-shadow: 0 0 20px rgba(255, 0, 85, 0.3);
+            opacity: 0.7;
         }
 
         .option-btn:disabled {
@@ -194,25 +195,25 @@
 
         .btn-cyber {
             align-self: flex-end;
-            margin-top: 30px;
-            padding: 12px 30px;
+            margin-top: 35px;
+            padding: 14px 35px;
             font-family: 'Orbitron', sans-serif;
             font-size: 1.1rem;
             color: #fff;
-            background: transparent;
-            border: 2px solid var(--neon-cyan);
-            border-radius: 5px;
+            background: rgba(255, 42, 95, 0.1);
+            border: 2px solid var(--neon-primary);
+            border-radius: 4px;
             cursor: pointer;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 2px;
             transition: all 0.3s ease;
-            box-shadow: 0 0 10px rgba(0, 243, 255, 0.2), inset 0 0 10px rgba(0, 243, 255, 0.1);
+            box-shadow: 0 0 15px rgba(255, 42, 95, 0.2), inset 0 0 10px rgba(255, 42, 95, 0.1);
         }
 
         .btn-cyber:hover {
-            background: var(--neon-cyan);
+            background: var(--neon-primary);
             color: #000;
-            box-shadow: 0 0 20px var(--neon-cyan), inset 0 0 10px #fff;
+            box-shadow: 0 0 25px var(--neon-primary), inset 0 0 15px #fff;
         }
 
         .btn-cyber:disabled {
@@ -220,7 +221,6 @@
             pointer-events: none;
         }
 
-        /* Écran de démarrage & Résultat */
         .center-screen {
             justify-content: center;
             align-items: center;
@@ -228,36 +228,36 @@
         }
 
         .center-screen p {
-            font-size: 1.2rem;
+            font-size: 1.25rem;
             color: var(--text-dim);
-            max-width: 600px;
-            margin: 20px auto 40px;
+            max-width: 700px;
+            margin: 25px auto 45px;
+            line-height: 1.6;
         }
 
         .score-display {
             font-family: 'Orbitron', sans-serif;
-            font-size: 4rem;
-            color: var(--neon-cyan);
-            text-shadow: 0 0 20px rgba(0, 243, 255, 0.6);
+            font-size: 4.5rem;
+            color: var(--neon-primary);
+            text-shadow: 0 0 25px rgba(255, 42, 95, 0.6);
             margin-bottom: 10px;
         }
 
         .rank-display {
-            font-size: 2rem;
-            color: var(--neon-magenta);
-            margin-bottom: 40px;
-            text-shadow: 0 0 15px rgba(188, 19, 254, 0.6);
+            font-size: 2.2rem;
+            color: var(--neon-secondary);
+            margin-bottom: 45px;
+            text-shadow: 0 0 15px rgba(255, 184, 0, 0.5);
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
+            from { opacity: 0; transform: translateY(15px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Scrollbar custom */
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: var(--bg-base); }
-        ::-webkit-scrollbar-thumb { background: var(--neon-cyan); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb { background: var(--neon-primary); border-radius: 4px; }
     </style>
 </head>
 <body>
@@ -269,7 +269,7 @@
         <div class="hud-corner br"></div>
 
         <header>
-            <h1>SYS.MAINTENANCE_QCM</h1>
+            <h1>MAINTENANCE_CORE :: EXPERT_MODE</h1>
             <div class="progress-container">
                 <div class="progress-bar" id="progress-bar"></div>
             </div>
@@ -277,692 +277,280 @@
         </header>
 
         <main>
-            <!-- Écran de Démarrage -->
+            <!-- Écran Démarrage -->
             <div class="screen center-screen active" id="start-screen">
-                <h2 style="font-size: 2.5rem; color: var(--neon-cyan);">Initialisation du test</h2>
-                <p>Bienvenue Opérateur. Ce module d'évaluation comprend 100 questions de niveau SP1.1 à SP1.4 extraites des directives officielles. Préparez-vous à l'analyse de vos compétences techniques.</p>
-                <button class="btn-cyber" onclick="startQuiz()">Lancer le Diagnostic</button>
+                <h2 style="font-size: 2.8rem; color: var(--neon-primary);">Protocole Avancé</h2>
+                <p>Attention : Ce module est conçu pour piéger les certitudes. Les distracteurs sont techniquement plausibles. Analyse vibratoire, AMDEC, régimes IT, hydraulique proportionnelle... Seule une maîtrise approfondie vous permettra d'atteindre le rang d'Ingénieur Fiabiliste.</p>
+                <button class="btn-cyber" onclick="startQuiz()">Initier la Séquence</button>
             </div>
 
-            <!-- Écran de QCM -->
+            <!-- Écran QCM -->
             <div class="screen" id="quiz-screen">
-                <div class="question-text" id="question-text">Chargement des données...</div>
-                <div class="options-grid" id="options-grid">
-                    <!-- Boutons injectés via JS -->
-                </div>
-                <button class="btn-cyber" id="next-btn" onclick="nextQuestion()" disabled>Suivant ></button>
+                <div class="question-text" id="question-text">Chargement des données cryptées...</div>
+                <div class="options-grid" id="options-grid"></div>
+                <button class="btn-cyber" id="next-btn" onclick="nextQuestion()" disabled>Valider & Suivant</button>
             </div>
 
-            <!-- Écran de Résultats -->
+            <!-- Écran Résultat -->
             <div class="screen center-screen" id="result-screen">
-                <h2>Diagnostic Terminé</h2>
+                <h2>Analyse Terminée</h2>
                 <div class="score-display" id="final-score">0%</div>
-                <div class="rank-display" id="final-rank">Rang: Inconnu</div>
-                <p>Les données ont été enregistrées dans le système de Gestion de Maintenance.</p>
-                <button class="btn-cyber" onclick="location.reload()">Réinitialiser le module</button>
+                <div class="rank-display" id="final-rank">Rang: En calcul...</div>
+                <p>Vos résultats ont été transmis à l'hyperviseur pour l'évaluation de vos habilitations complexes.</p>
+                <button class="btn-cyber" onclick="location.reload()">Reboot Système</button>
             </div>
         </main>
     </div>
 
-    <!-- Extraction des données du QCM fournies (qcm_100_questions_maintenance.md) -->
-    <script id="raw-qcm-data" type="text/markdown">
-1. Selon la norme NF EN 13306, qu'est-ce que la maintenance ?
-A) Uniquement réparer les machines cassées
-B) L'ensemble des actions destinées à maintenir ou rétablir un bien dans un état spécifié
-C) Le nettoyage quotidien des sols de l'usine
-D) La gestion des achats de pièces détachées
-
-2. Qu'appelle-t-on la maintenance corrective ?
-A) Une intervention préventive planifiée
-B) Une action effectuée après la défaillance d'un bien
-C) Une modification pour améliorer la vitesse de la machine
-D) Le graissage systématique des paliers
-
-3. Qu'appelle-t-on la maintenance préventive systématique ?
-A) Une maintenance effectuée selon un échéancier (temps ou nombre d'heures)
-B) Une maintenance déclenchée suite à une alarme d'un capteur
-C) Une réparation d'urgence après une panne bloquante
-D) Une inspection visuelle sans critère prédéfini
-
-4. Qu'appelle-t-on la maintenance préventive conditionnelle ?
-A) Une maintenance basée sur l'état réel de fonctionnement de l'équipement (suivi de paramètres)
-B) Une maintenance réalisée obligatoirement tous les ans
-C) Une réparation de secours suite à une casse
-D) Une maintenance effectuée uniquement si le chef est d'accord
-
-5. À quoi sert principalement une GMAO (Gestion de Maintenance Assistée par Ordinateur) ?
-A) À rédiger les bulletins de paie des techniciens
-B) À gérer les interventions, les historiques, les stocks et les plannings de maintenance
-C) À piloter directement les moteurs de la chaîne de production
-D) À remplacer complètement les opérateurs sur le terrain
-
-6. Quel est le premier niveau de maintenance selon la norme ?
-A) Interventions simples par l'exploitant sur des éléments simples prévus à cet effet
-B) Dépannage par échange standard par des techniciens spécialisés
-C) Révisions générales en atelier central
-D) Conception de nouvelles machines
-
-7. Quel équipement est obligatoire pour vérifier l'absence de tension (VAT) avant d'intervenir sur un circuit électrique ?
-A) Un simple tournevis testeur lumineux
-B) Un multimètre universel non vérifié
-C) Un Vérificateur d'Absence de Tension (VAT) conforme et vérifié avant/après usage
-D) Vos mains gantées de laine
-
-8. Que signifie l'habilitation électrique "BS" ?
-A) Chargé de consignation
-B) Chargé d'intervention élémentaire (interventions simples de remplacement ou de raccordement)
-C) Chargé de travaux hors tension
-D) Concepteur de schémas électriques
-
-9. Quelle est la première étape réglementaire d'une consignation électrique ?
-A) La séparation (coupure effective des sources d'énergie)
-B) La condamnation
-C) La VAT
-D) La mise à la terre
-
-10. Que signifie le sigle EPI ?
-A) Équipement de Protection Individuelle
-B) Élément de Production Industrielle
-C) État de Panne Immédiate
-D) Énergie Potentielle Initiale
-
-11. Quel document écrit formalise l'autorisation de réaliser un travail de maintenance sur une installation à risque ?
-A) Un bon de commande client
-B) Un Permis de travail (ou permis de feu, d'intervenir)
-C) Une facture de sous-traitance
-D) Un plan de circulation des chariots
-
-12. Lors d'une prise de poste, que doit consulter en premier un opérateur de maintenance ?
-A) Le journal intime du chef d'équipe
-B) Le journal de bord ou les consignes de l'équipe précédente / le planning GMAO
-C) Les actualités sur internet
-D) Le catalogue des pièces de rechange
-
-13. Qu'est-ce qu'une "action corrective" suite à un incident ?
-A) Une action menée pour éliminer la cause d'une non-conformité constatée afin qu'elle ne se reproduise plus
-B) Le fait de cacher la panne sous un tapis
-C) L'augmentation de la cadence de production pour rattraper le retard
-D) Le remplacement du chef d'atelier
-
-14. En cas de départ de feu d'origine électrique sur une armoire, quel type d'extincteur NE faut-il SURTOUT PAS utiliser en premier ?
-A) Un extincteur à CO2 (neige carbonique)
-B) Un extincteur à eau (car l'eau est conductrice et présente un risque d'électrocution)
-C) Un extincteur à poudre
-D) Couper l'alimentation générale avant toute action
-
-15. Quelle est la couleur réglementaire des consignes de sécurité obligatoires (ex: porter les lunettes) ?
-A) Rond bleu avec pictogramme blanc
-B) Carré vert avec pictogramme blanc
-C) Triangle jaune avec bord noir
-D) Rond rouge barré
-
-16. Quel est le rôle d'un capteur de fin de course sur un automatisme ?
-A) De chauffer la pièce en fin de cycle
-B) De donner une information logique à l'automate sur la position d'un mobile (vérin, chariot)
-C) De freiner l'arbre moteur en urgence
-D) De mesurer le débit d'huile
-
-17. Comment qualifie-t-on une intervention réalisée immédiatement après une panne pour rétablir le fonctionnement ?
-A) Préventive
-B) Corrective (curative)
-C) Améliorative
-D) Palliative temporaire
-
-18. Qu'est-ce qu'un "défaut intermittent" ?
-A) Un défaut qui ne se produit jamais
-B) Un défaut qui apparaît de façon aléatoire et disparaît, rendant le diagnostic difficile
-C) Une panne définitive qui grille les fusibles
-D) Une coupure programmée par l'EDF
-
-19. Quel outil informatique permet de tracer l'historique d'une machine ?
-A) Un tableur papier ou une GMAO
-B) Un jeu vidéo de simulation
-C) Un lecteur de DVD
-D) Un traitement de texte simple sans sauvegarde
-
-20. Pourquoi est-il important de nettoyer sa zone de travail après une intervention de maintenance ?
-A) Pour le plaisir de passer le balai
-B) Pour éviter les risques de chute, de glissade (corps étrangers, huile) et de pollution
-C) Uniquement pour faire plaisir aux visiteurs
-D) Ce n'est pas important
-
-21. Quelle est la formule de la loi d'Ohm en électricité ?
-A) P = U x I
-B) U = R x I
-C) E = m x g x h
-D) F = p x S
-
-22. Dans un circuit électrique, à quoi sert un disjoncteur magnétothermique ?
-A) À amplifier le signal sonore
-B) À protéger les câbles et équipements contre les surcharges et les courts-circuits
-C) À stocker de l'électricité comme une batterie
-D) À transformer le courant alternatif en continu
-
-23. Quel appareil mesure l'intensité d'un courant électrique circulant dans un fil (sans forcément couper le fil si pince) ?
-A) Un voltmètre
-B) Une pince amèremétrique
-C) Un ohmmètre
-D) Un tachymètre
-
-24. Quelle est la principale caractéristique de l'air comprimé en pneumatique par rapport à l'hydraulique ?
-A) Il est totalement incompressible
-B) Il est compressible (effet "ressort")
-C) Il est conducteur d'électricité
-D) Il est visqueux comme de l'huile
-
-25. Quel composant produit l'air comprimé dans une installation industrielle ?
-A) Un vérin double effet
-B) Un compresseur d'air
-C) Un distributeur 5/2
-D) Un détendeur
-
-26. Quel composant prépare l'air comprimé (filtration, régulation de pression, lubrification) ?
-A) Le FRL (Filtre, Régulateur, Lubrificateur)
-B) Le moteur asynchrone
-C) La pompe à palettes
-D) Le manomètre
-
-27. Dans un circuit hydraulique, quel fluide est généralement utilisé ?
-A) De l'eau pure du robinet
-B) De l'huile minérale ou synthétique spéciale
-C) De l'air comprimé filtré
-D) De l'essence sans plomb
-
-28. Quel composant hydraulique génère le débit d'huile sous pression ?
-A) Le vérin
-B) Le réservoir
-C) La pompe hydraulique
-D) Le filtre de retour
-
-29. Quel est le rôle d'un limiteur de pression hydraulique ?
-A) Augmenter la vitesse du vérin indéfiniment
-B) Protéger le circuit des surpressions en dérivant l'excédent vers le réservoir
-C) Réchauffer l'huile en hiver
-D) Refroidir l'air ambiant
-
-30. Comment calcule-t-on la force théorique développée par un vérin hydraulique (Force = Pression x Section) ?
-A) F = P x S
-B) F = P / S
-C) F = S / P
-D) F = P + S
-
-31. Si la pression est en Bars et la section en cm², quelle est l'unité de la force obtenue avec F = P x S (en gros) ?
-A) En Newtons (approx. en multipliant par 10) ou daN
-B) En kilogrammes-mètre
-C) En Volts
-D) En Litres par minute
-
-32. À quoi sert un distributeur pneumatique ou hydraulique ?
-A) À orienter le flux du fluide pour commander le sens de mouvement des actionneurs (vérins, moteurs)
-B) À stocker de l'énergie électrique
-C) À mesurer la température de l'huile
-D) À filtrer les impuretés métalliques
-
-33. Qu'est-ce qu'un vérin double effet ?
-A) Un vérin qui n'a pas de tige
-B) Un vérin alimenté par l'huile ou l'air dans les deux sens pour sortir et rentrer commandé
-C) Un vérin qui casse systématiquement
-D) Un vérin qui fonctionne sans fluide
-
-34. Quel composant permet de régler la vitesse d'un vérin en limitant le débit d'huile ou d'air dans un sens ?
-A) Un limiteur de débit (ou régleur de débit)
-B) Un manomètre
-C) Un clapet anti-retour simple
-D) Un pressostat
-
-35. Qu'indique un manomètre branché sur un circuit hydraulique ?
-A) La température instantanée
-B) La pression du fluide au point de raccordement
-C) Le volume total d'huile dans le bac
-D) La vitesse de rotation de la pompe
-
-36. En électricité industrielle, quelle est la tension nominale standard d'un réseau triphasé usuel entre phases en France ?
-A) 12 Volts
-B) 24 Volts
-C) 400 Volts
-D) 23000 Volts
-
-37. Quel est le rôle de la borne de terre (symbole vert et jaune) sur une machine ?
-A) Transporter le courant de commande
-B) Évacuer les courants de défaut vers la terre pour protéger les personnes contre les contacts indirects
-C) Alimenter les voyants lumineux
-D) Améliorer le rendement du moteur
-
-38. Qu'est-ce qu'un court-circuit ?
-A) Une coupure franche d'un câble
-B) Une liaison directe accidentelle entre deux conducteurs de potentiels différents provoquant une forte intensité
-C) Un mauvais contact qui chauffe doucement
-D) Le fonctionnement normal d'un interrupteur
-
-39. Quel composant électrique transforme un signal alternatif en un autre signal alternatif de tension différente (ex: 400V vers 24V) ?
-A) Un redresseur
-B) Un transformateur
-C) Un condensateur
-D) Une résistance de chauffage
-
-40. Qu'est-ce qu'un contacteur électromagnétique ?
-A) Un interrupteur commandé à distance par un électro-aimant (bobine) pour commuter des puissances élevées
-B) Une pile au lithium
-C) Un fusible à haute capacité de rupture
-D) Un capteur de température inductif
-
-41. Que désigne la référence "M10" pour une vis mécanique ?
-A) Un diamètre nominal de filetage métrique de 10 mm
-B) Une longueur de 10 cm
-C) Une résistance de 10 tonnes
-D) Un pas de vis en pouces
-
-42. Quel outil à main permet de serrer un boulon au couple exact recommandé par le constructeur ?
-A) Une clé à molette
-B) Une clé dynamométrique
-C) Une pince multiprise
-D) Un marteau de caviste
-
-43. À quoi sert une gamme de démontage ?
-A) À acheter des pièces au meilleur prix
-B) À définir l'ordre chronologique et méthodique des opérations pour démonter un équipement sans l'endommager
-C) À nettoyer les pièces dans un bac de dégraissage
-D) À peindre la machine après réparation
-
-44. Quel est le rôle principal du lubrifiant (huile ou graisse) dans un mécanisme en mouvement ?
-A) Augmenter le frottement et la chaleur
-B) Réduire les frottements, l'usure, dissiper la chaleur et protéger contre la corrosion
-C) Freiner les pièces tournantes
-D) Colorer les pièces mécaniques
-
-45. Qu'est-ce qu'un roulement à billes rigides ?
-A) Un organe de guidage en rotation qui supporte des charges radiales (et un peu axiales) en réduisant les frottements
-B) Une roue dentée de transmission
-C) Un joint d'étanchéité tournant
-D) Un axe fixe sans mouvement
-
-46. Quel outil utilise-t-on de préférence pour extraire un roulement monté serré sur un arbre sans l'abîmer ?
-A) Un burin et un marteau lourd
-B) Un extracteur à griffes (arrache-roulement) ou une presse hydraulique
-C) Une meuleuse d'angle
-D) Une pince coupante
-
-47. Qu'est-ce qu'une clavette insérée dans un arbre et un moyeu de poulie ?
-A) Une vis de fixation cassée
-B) Un élément mécanique assurant la liaison complète en rotation (transmission du couple)
-C) Un ressort de rappel
-D) Un bouchon de vidange
-
-48. En soudage à l'arc (MMA - Manuel Metal Arc), à quoi sert l'enrobage de l'électrode en fusible ?
-A) À alourdir l'électrode
-B) À fondre pour former un gaz de protection et un laitier protégeant le bain de fusion de l'oxygène de l'air
-C) À colorer la soudure en bleu
-D) À isoler électriquement le soudeur
-
-49. Quel EPI est strictement indispensable pour protéger les yeux et le visage lors d'une soudure à l'arc ?
-A) Des lunettes de soleil de plage
-B) Un masque de soudure équipé d'un verre filtrant adapté (teinte adéquate)
-C) Une simple visière en plastique transparent
-D) Aucun si on ferme les yeux
-
-50. Qu'appelle-t-on un accouplement élastique entre deux arbres (moteur et machine) ?
-A) Un tube rigide en acier soudé
-B) Un dispositif transmettant le couple tout en absorbant de petits désalignements et en filtrant les vibrations
-C) Un frein à tambour d'urgence
-D) Une courroie plate crantée
-
-51. Quelle est la fonction d'une goupille élastique (mécanindus) ?
-A) Maintenir des pièces en position et éviter le desserrage ou le démontage intempestif d'axes
-B) Transmettre toute la puissance d'un moteur diesel
-C) Conduire l'électricité haute tension
-D) Filtrer l'huile hydraulique
-
-52. Qu'est-ce qu'un joint torique (O-ring) ?
-A) Une bague métallique pour roulement
-B) Un anneau en élastomère (caoutchouc) à section ronde servant à assurer l'étanchéité statique ou dynamique
-C) Un écrou de sécurité indesserrable
-D) Une rondelle d'aplatissement
-
-53. Quel est l'effet d'une tension excessive sur une courroie trapézoïdale ?
-A) La courroie patine et patine sans fin
-B) Une usure prématurée des roulements des arbres et une rupture rapide de la courroie
-C) Une augmentation du rendement électrique du moteur
-D) Aucun effet néfaste
-
-54. Comment vérifie-t-on l'alignement de deux poulies reliées par des courroies ?
-A) À l'œil nu sans aucun outil
-B) À l'aide d'une règle, d'un cordeau ou d'un laser d'alignement de poulies
-C) En mesurant la température des courroies en marche
-D) En écoutant le bruit du moteur
-
-55. Qu'est-ce qu'un taraud ?
-A) Un outil de coupe servant à usiner un filetage intérieur (taraudage) dans un avant-trou
-B) Un outil pour percer du bois
-C) Une clé plate pour boulons de 13
-D) Un maillet en caoutchouc
-
-56. Qu'est-ce qu'une filière ?
-A) Un outil servant à réaliser un filetage extérieur (sur une tige filetée ou un axe)
-B) Un outil pour mesurer les diamètres intérieurs
-C) Un filtre à air comprimé
-D) Un type de roulement à rouleaux
-
-57. Quel type de lime utilise-t-on pour dégrossir rapidement une pièce en acier tendre ?
-A) Une lime douce (finition)
-B) Une lime bâtarde (taille grosse/moyenne)
-C) Du papier de verre fin
-D) Une râpe à bois
-
-58. Pourquoi nettoie-t-on et dégraisse-t-on les pièces avant un collage technique ou une soudure ?
-A) Pour que la pièce brille dans l'atelier
-B) Pour éliminer les impuretés, graisses et oxydes qui nuiraient à l'adhérence ou à la qualité du cordon
-C) Pour refroidir le métal
-D) Ce n'est pas nécessaire
-
-59. Quel est le risque principal lors de l'utilisation d'une meuleuse d'angle (disqueuse) sans protection ?
-A) Une surconsommation d'électricité
-B) Des projections de particules incandescentes, l'éclatement du disque, des coupures ou atteintes oculaires graves
-C) Un bruit agréable
-D) La baisse de la tension secteur
-
-60. Qu'est-ce qu'un ajustement serré (ex: H7/p6) en mécanique ?
-A) Un montage qui nécessite un effort (presse ou chaud/froid) car l'arbre est plus grand ou l'intervalle est serré
-B) Un montage avec beaucoup de jeu où la pièce bouge librement à la main
-C) Un filetage à pas fin
-D) Une courroie détendue
-
-61. Lors d'une ronde de surveillance préventive, vous constatez qu'un réducteur de vitesse émet un bruit anormal et chauffe anormalement. Que devez-vous faire en premier ?
-A) Ignorer le bruit si la machine tourne encore
-B) Noter l'anomalie, en informer le responsable et consigner/analyser avant la panne franche
-C) Verser de l'eau froide directement sur le réducteur en marche
-D) Augmenter la charge de la machine
-
-62. Un opérateur vous signale un bourrage régulier sur un convoyeur. Quelle est votre démarche de diagnostic méthodique ?
-A) Frapper le convoyeur avec une massue jusqu'à ce que ça passe
-B) Observer le phénomène, interroger l'opérateur, vérifier les capteurs, la tension de la bande et les guidages
-C) Débrancher définitivement le convoyeur
-D) Changer le moteur sans regarder
-
-63. Après avoir changé un composant électrique défectueux sur une machine, que devez-vous faire avant de prononcer la remise en service ?
-A) Quitter l'atelier directement
-B) Retirer les consignations, s'assurer que personne n'est dans la zone dangereuse, et effectuer un essai de fonctionnement en sécurité
-C) Laisser les outils sur l'armoire électrique
-D) Cacher la vieille pièce dans la poubelle
-
-64. Vous devez intervenir sur une armoire électrique. Quelles sont les 5 étapes clés de la consignation selon la norme NF C 18-510 ?
-A) 1. Séparation - 2. Condamnation - 3. Identification - 4. VAT - 5. Mise à la terre et en court-circuit
-B) 1. Nettoyage - 2. Graissage - 3. Peinture - 4. Serrage - 5. Essai
-C) 1. Couper le disjoncteur - 2. Ouvrir la porte - 3. Toucher les fils - 4. Réparer - 5. Refermer
-D) 1. Informer le client - 2. Boire un café - 3. Travailler - 4. Partir - 5. Facturer
-
-65. Qu'est-ce qu'une intervention curative palliative ?
-A) Une réparation provisoire permettant de redémarrer rapidement la production en attendant une intervention définitive ultérieure
-B) Une révision complète décennale de la machine
-C) Un graissage préventif hebdomadaire
-D) L'achat d'une nouvelle machine neuve
-
-66. Qu'est-ce qu'une intervention curative définitive (réparatrice) ?
-A) Une solution de fortune avec du fil de fer
-B) Une réparation qui remet le bien dans son état initial ou conforme sans nécessiter d'autre intervention corrective immédiate
-C) L'arrêt définitif de l'usine
-D) Un simple réglage de capteur
-
-67. Pourquoi consigne-t-on mécaniquement et électriquement un équipement avant une intervention lourde sur un organe en mouvement ?
-A) Pour empêcher tout redémarrage intempestif ou toute énergie résiduelle de blesser l'intervenant
-B) Pour consommer moins d'énergie
-C) Pour que la machine soit plus propre
-D) Ce n'est pas obligatoire si on fait vite
-
-68. Comment réagir face à une fuite d'huile hydraulique importante sur le sol d'un atelier ?
-A) Laisser couler, cela lubrifiera le sol
-B) Sécuriser la zone (risque de glissade), absorber immédiatement l'huile avec un produit absorbant adapté et traiter la cause de la fuite
-C) Mettre un carton par-dessus et l'oublier
-D) Demander aux opérateurs de sauter par-dessus
-
-69. Quel est l'intérêt d'utiliser une gamme d'intervention ou une fiche de travail de maintenance ?
-A) Avoir de la lecture pendant les pauses
-B) Suivre une procédure standardisée, ne rien oublier, garantir la sécurité et la qualité de l'intervention
-C) Ralentir volontairement le travail
-D) Remplacer les manuels constructeurs
-
-70. Lors d'un diagnostic sur un vérin qui ne sort pas, vous mesurez la tension sur la bobine et entendez le "clic", mais l'huile ne coule pas. Cause probable ?
-A) Le vérin est branché sur le secteur 230V
-B) Le tiroir du distributeur est grippé, la commande manuelle est bloquée ou l'alimentation principale hydraulique est coupée
-C) La température de la pièce est trop basse
-D) Le câble électrique de la bobine est trop court
-
-71. En fin d'intervention, que devez-vous impérativement saisir dans la GMAO ?
-A) Le résumé de l'intervention, le temps passé, les pièces consommées et le statut de la machine
-B) Vos notes de frais de restaurant
-C) La météo du jour
-D) Rien du tout, le travail est fait
-
-72. Qu'est-ce qu'un "plan de prévention" ?
-A) Un document établi conjointement entre l'entreprise utilisatrice et l'entreprise extérieure pour prévenir les risques liés à la coactivité
-B) Un plan d'évacuation en cas d'incendie uniquement pour le personnel interne
-C) Un plan architectural des bureaux
-D) Un planning de vacances des techniciens
-
-73. Qu'est-ce qu'un "quasi-accident" (presqu'accident / unsafe act) ?
-A) Un accident grave avec hospitalisation
-B) Un événement n'ayant pas entraîné de dommage corporel ou matériel mais qui aurait pu en causer dans de légères variations de circonstances
-C) Une panne de réveil le matin
-D) Un défaut de fabrication sur une pièce
-
-74. Pourquoi est-il indispensable de porter des chaussures de sécurité (embout acier, semelle anti-perforation) en atelier ?
-A) Pour avoir un style professionnel
-B) Pour protéger les pieds contre la chute d'objets lourds, les chocs et la perforation par des copeaux ou des pointes
-C) Pour courir plus vite dans les couloirs
-D) Ce n'est pas obligatoire si on fait attention
-
-75. Quel est l'objectif d'une analyse des causes de panne (ex: méthode des 5 Pourquoi) ?
-A) Trouver un coupable à blâmer
-B) Identifier la cause racine d'une défaillance pour mettre en place une action corrective définitive évitant la récidive
-C) Remplir des feuilles de papier pour le chef
-D) Ralentir la production
-
-76. Si un moteur électrique grogne, ne démarre pas et chauffe rapidement en marche, cause très fréquente en triphasé ?
-A) Une surtension générale sur le réseau
-B) Une coupure d'une phase (marche sur 2 phases) ou un blocage mécanique de l'arbre
-C) Une inversion de la couleur de la carrosserie
-D) Un excès d'huile dans le moteur
-
-77. Qu'est-ce qu'un disjoncteur moteur thermique (relais thermique) protège spécifiquement ?
-A) Contre les courts-circuits violents
-B) Contre les surcharges prolongées (échauffement anormal du moteur)
-C) Contre la foudre
-D) Contre les baisses de tension atmosphérique
-
-78. Quel est le rôle d'un filtre à air sur une machine pneumatique ?
-A) Refroidir l'atelier
-B) Retenir les impuretés solides et l'eau condensée pour protéger les composants aval (distributeurs, vérins)
-C) Augmenter la pression de l'air
-D) Rendre l'air respirable pour les opérateurs
-
-79. Qu'est-ce qu'un indicateur de colmatage sur un filtre à huile ou à air ?
-A) Un voyant qui indique que le filtre est propre et neuf
-B) Un dispositif visuel ou électrique signalant que l'élément filtrant est encrassé et qu'il faut le remplacer
-C) Un compteur de pièces produites
-D) Une alarme de température d'huile
-
-80. Pourquoi ne doit-on jamais shunter une sécurité (ex: interrupteur de verrouillage de carter) sur une machine en production ?
-A) Parce que c'est interdit par la loi et que cela expose l'opérateur à un risque mortel de blessure ou d'écrasement
-B) Parce que ça consomme plus d'électricité
-C) Uniquement le vendredi après-midi
-D) Parce que le contrôleur technique va le voir
-
-81. Qu'est-ce qu'un capteur inductif ?
-A) Un capteur qui détecte sans contact la présence d'objets métalliques grâce à un champ magnétique alternatif
-B) Un capteur qui mesure la température de l'eau
-C) Un capteur qui pèse des charges lourdes
-D) Un capteur qui détecte la lumière du soleil
-
-82. Qu'est-ce qu'un capteur optique (cellule photoélectrique) ?
-A) Un capteur qui détecte la présence d'objets (métalliques ou non) par interruption ou réflexion d'un faisceau lumineux
-B) Un outil pour souder les câbles optiques
-C) Une loupe de lecture pour schémas
-D) Un système d'éclairage de secours
-
-83. Comment appelle-t-on le document technique fourni par le constructeur qui liste l'ensemble des pièces détachées avec leurs vues ?
-A) Le catalogue de pièces de rechange (vue éclatée / nomenclature)
-B) Le roman de la machine
-C) Le bilan comptable de l'entreprise
-D) La facture d'achat
-
-84. Quel est le rôle d'un réducteur de vitesse à engrenages ou à vis sans fin couplé à un moteur électrique ?
-A) Augmenter la vitesse et diminuer le couple
-B) Diminuer la vitesse de rotation tout en multipliant le couple disponible sur l'arbre de sortie
-C) Transformer le courant alternatif en continu
-D) Refroidir l'huile du moteur
-
-85. Qu'est-ce qu'un accouplement mécanique à déformation élastique (type Rotex ou FCL) ?
-A) Un accouplement qui absorbe les chocs et les défauts d'alignement entre deux arbres grâce à un élément souple en élastomère
-B) Un tube en caoutchouc plein
-C) Un frein d'urgence magnétique
-D) Une courroie trapézoïdale
-
-86. Quel est l'effet d'une cavitation dans une pompe hydraulique ?
-A) Un fonctionnement très silencieux et un meilleur rendement
-B) La formation et l'implosion de bulles de vapeur destructrices provoquant du bruit, des vibrations et l'érosion rapide des composants internes
-C) Le refroidissement instantané de l'huile
-D) L'augmentation de la viscosité de l'huile
-
-87. Pourquoi vérifie-t-on régulièrement le niveau d'huile d'un réducteur ou d'une centrale hydraulique ?
-A) Pour voir si la couleur est jolie
-B) Pour s'assurer qu'il n'y a pas de fuite et que la lubrification et le refroidissement sont garantis
-C) Pour vider l'excédent d'eau de pluie
-D) Ce n'est pas nécessaire si la machine ne fait pas de bruit
-
-88. Qu'est-ce qu'une vanne d'isolement sur un réseau hydraulique ou pneumatique ?
-A) Un robinet qui permet d'isoler une partie du circuit pour intervenir en sécurité sans vider toute l'installation
-B) Un limiteur de pression de sécurité
-C) Un détendeur automatique
-D) Un manomètre de contrôle
-
-89. Quelle est la signification d'un voyant rouge clignotant sur un pupitre de commande de machine ?
-A) Tout va bien, la production bat son plein
-B) Un défaut critique ou une alarme de sécurité est active, nécessitant une attention immédiate ou un arrêt d'urgence
-C) Il faut changer l'ampoule du voyant
-D) C'est l'heure de la pause café
-
-90. Qu'est-ce qu'un schéma cinématique ?
-A) Un schéma électrique de commande
-B) Un schéma représentant les liaisons mécaniques et les mouvements des différents solides d'un mécanisme
-C) Un plan d'implantation des bâtiments de l'usine
-D) Un organigramme des salaires
-
-91. Quel est l'intérêt d'utiliser une clé dynamométrique par rapport à une clé standard ?
-A) Elle est plus légère
-B) Elle garantit un serrage au couple préconisé, évitant le sous-serrage ou le sur-serrage
-C) Elle permet de visser deux fois plus vite
-D) Elle ne sert à rien de particulier
-
-92. Qu'est-ce qu'un réarmement manuel d'une sécurité (ex: coup de poing d'arrêt d'urgence) ?
-A) Le fait que la machine redémarre toute seule après la panne
-B) Une action volontaire humaine indispensable après élimination du danger pour autoriser le redémarrage sécurisé
-C) Un bouton pour allumer la lumière de l'atelier
-D) Le redémarrage du système informatique central
-
-93. Quel est le principal danger d'un flexible hydraulique sous pression endommagé ou percé d'un micro-trou ?
-A) Un risque d'injection de fluide sous haute pression à travers la peau et de projection d'huile chaude
-B) Une simple baisse de la facture d'électricité
-C) Un risque de gel de l'huile
-D) Aucun danger si on ne touche pas
-
-94. Pourquoi est-il interdit de porter des bagues, des bracelets ou des cheveux longs non attachés à proximité d'arbres tournants ?
-A) Pour des raisons esthétiques
-B) À cause du risque d'accrochage ou d'entraînement ("effet hampe") provoquant des mutilations ou des accidents graves
-C) Pour ne pas abîmer les bijoux
-D) C'est autorisé si on signe une décharge
-
-95. Qu'est-ce qu'un schéma unifilaire en électricité ?
-A) Un schéma qui représente un ensemble de conducteurs ou de phases par un seul trait, simplifiant la lecture
-B) Un schéma avec un seul fil électrique dans toute l'usine
-C) Un circuit imprimé miniature
-D) Un câble téléphonique
-
-96. Qu'est-ce qu'un entretien de niveau 2 (selon la norme) ?
-A) Des dépannages mineurs par échange standard ou des opérations simples de maintenance préventive par un opérateur habilité
-B) La reconstruction totale de la machine en usine externe
-C) Le nettoyage des vitres du bureau
-D) L'achat de la machine
-
-97. Qu'est-ce qu'une "fiche suiveuse" associée à une pièce en réparation ou à une machine ?
-A) Un document qui accompagne la pièce ou l'équipement et trace toutes les opérations réalisées dessus au fil du temps
-B) Une application de géolocalisation des opérateurs
-C) Un plan de vol des pièces détachées
-D) Une liste de courses pour la cantine
-
-98. Quel est le rôle d'un pressostat dans un système hydraulique ou pneumatique ?
-A) Mesurer la température de l'huile
-B) Émettre un signal électrique lorsque la pression atteint un seuil préréglé (sécurité ou information de cycle)
-C) Réguler le débit d'air
-D) Filtrer les impuretés
-
-99. Pourquoi réalise-t-on un essai à vide (sans matière) après une intervention de maintenance lourde ?
-A) Pour consommer de l'électricité inutilement
-B) Pour valider le bon fonctionnement mécanique, électrique et les sécurités de la machine avant d'engager la production
-C) Pour faire patienter les opérateurs
-D) Ce n'est jamais obligatoire
-
-100. Quel est l'état d'esprit fondamental d'un bon opérateur de maintenance en matière de sécurité ?
-A) La vitesse d'exécution prime sur tout le reste
-B) La sécurité d'abord : ne jamais improviser, respecter les consignes, porter ses EPI, consigner rigoureusement et signaler
-C) Cacher les petits dysfonctionnements pour ne pas ennuyer le chef
-D) Attendre que l'accident arrive pour agir
-    </script>
-
     <script>
-        // Logique Système QCM
-        const rawText = document.getElementById('raw-qcm-data').textContent;
-        const questionsList = [];
+        // Génération des 100 questions difficiles
+        const questionsList = [
+            // --- BLOC 1 : Fiabilité & Mathématiques (1-10) ---
+            { q: "Dans une distribution de Weibull, si le paramètre de forme β (bêta) est égal à 0.5, que cela signifie-t-il ?",
+              options: ["L'équipement est en période de maturité (taux de défaillance constant).", "L'équipement subit une usure mécanique ou de la fatigue (défaillances croissantes).", "L'équipement est en période de jeunesse (taux de défaillance décroissant).", "La probabilité de survie à l'instant t est exactement de 50%."], a: 2 },
+            { q: "Quelle est la différence fondamentale entre la Disponibilité Intrinsèque (Di) et la Disponibilité Opérationnelle (Do) ?",
+              options: ["La Do ne prend en compte que le MTBF, alors que la Di intègre le MTTR.", "La Di ignore les temps logistiques et administratifs, contrairement à la Do.", "La Di est toujours inférieure à la Do dans un environnement industriel réel.", "La Do est une probabilité, tandis que la Di est un temps exprimé en heures."], a: 1 },
+            { q: "Si le taux de défaillance λ (lambda) d'un capteur est constant et vaut 10^-4 panne/heure, quel est son MTBF ?",
+              options: ["1 000 heures", "10 000 heures", "100 000 heures", "Il est impossible de le calculer sans la loi Normale."], a: 1 },
+            { q: "Dans le calcul du Taux de Rendement Synthétique (TRS), quelle perte affecte directement le Taux de Performance ?",
+              options: ["Les pannes machines de plus de 10 minutes.", "Les micro-arrêts et les baisses de cadence.", "Les rebuts et pièces non conformes au redémarrage.", "L'attente d'approvisionnement matière par la logistique."], a: 1 },
+            { q: "Selon la norme NF EN 13306, que représente le MTTR ?",
+              options: ["Mean Time To Restore (Temps Moyen de Réparation).", "Mean Time To Replace (Temps Moyen de Remplacement).", "Maximum Time To Repair (Temps Maximum de Réparation).", "Maintenance Time To Recover (Temps de Maintenance pour Récupération)."], a: 0 }, // Bien que Repair soit souvent utilisé, la norme précise Restore.
+            { q: "Qu'est-ce que l'indicateur LCC (Life Cycle Cost) en ingénierie de maintenance ?",
+              options: ["Le coût des pièces de rechange stockées sur une année.", "Le coût global de possession, incluant l'achat, l'exploitation, la maintenance et le démantèlement.", "L'amortissement comptable de la machine sur sa durée de vie théorique.", "Le ratio entre le coût de la maintenance préventive et la maintenance corrective."], a: 1 },
+            { q: "En fiabilité, la fonction de fiabilité R(t) et la fonction de défaillance F(t) sont liées par la relation :",
+              options: ["R(t) = F(t) - 1", "R(t) = 1 / F(t)", "R(t) = 1 - F(t)", "R(t) = e^(-F(t))"], a: 2 },
+            { q: "Une redondance active (ou parallèle) de 2 pompes identiques de fiabilité R(t) = 0.8 donne une fiabilité système de :",
+              options: ["0.64", "0.96", "0.80", "1.60"], a: 1 }, // 1 - ((1-0.8)*(1-0.8)) = 1 - (0.2*0.2) = 1 - 0.04 = 0.96
+            { q: "Quelle méthode mathématique est privilégiée pour analyser un système réparable où les pannes sont dépendantes de l'état précédent ?",
+              options: ["L'arbre des défaillances avec portes logiques ET/OU.", "Le diagramme de Pareto.", "Les chaînes de Markov.", "Le diagramme d'Ishikawa."], a: 2 },
+            { q: "Quel est l'objectif premier de la méthode RCM (Reliability Centered Maintenance) / OMF ?",
+              options: ["Augmenter la fréquence du préventif systématique pour réduire les pannes à zéro.", "Déterminer la stratégie de maintenance optimale en évaluant les conséquences des défaillances (sécurité, coût).", "Remplacer systématiquement les composants dès qu'ils atteignent 80% de leur MTBF.", "Externaliser la maintenance pour réduire le LCC."], a: 1 },
+
+            // --- BLOC 2 : Analyse Vibratoire & CND (11-20) ---
+            { q: "Sur un spectre vibratoire, à quoi correspond généralement un pic important d'amplitude à exactement 1x la fréquence de rotation (1x Tr) ?",
+              options: ["Un défaut d'écaillage sur la bague externe du roulement.", "Un balourd (déséquilibre) du rotor.", "Un phénomène de cavitation de la pompe.", "Un défaut de denture sur un engrenage."], a: 1 },
+            { q: "Lors du diagnostic d'un mésalignement angulaire prononcé entre un moteur et une pompe, quel harmonique est le plus excité en axial ?",
+              options: ["Le fondamental 1x Tr.", "L'harmonique 2x Tr.", "L'harmonique 3x Tr.", "L'harmonique 0.5x Tr."], a: 1 },
+            { q: "En analyse de roulements, l'acronyme BPFO (Ball Pass Frequency Outer) désigne la fréquence d'apparition d'un défaut sur :",
+              options: ["La bague interne.", "Les éléments roulants (billes).", "La bague externe.", "La cage du roulement."], a: 2 },
+            { q: "Quelle grandeur vibratoire est la plus pertinente pour détecter un problème de fatigue ou de fissure basse fréquence sur une structure massive ?",
+              options: ["L'accélération (en g ou m/s²).", "La vitesse (en mm/s).", "Le déplacement (en µm).", "L'enveloppe d'accélération."], a: 2 },
+            { q: "À quoi sert la technique de 'l'enveloppe' ou de 'démodulation' en analyse vibratoire ?",
+              options: ["À isoler et amplifier les chocs périodiques haute fréquence générés par des défauts de roulements ou d'engrenages.", "À filtrer le bruit ambiant pour ne garder que la fréquence de rotation 1x Tr.", "À mesurer la température exacte de la surface du palier.", "À aligner les arbres au laser de manière dynamique."], a: 0 },
+            { q: "Lors d'une thermographie infrarouge d'une armoire électrique, vous constatez qu'une phase d'un disjoncteur est à 85°C contre 35°C pour les autres. Cause la plus probable ?",
+              options: ["Un déséquilibre de tension réseau (harmonique 3).", "Un desserrage de la connexion entraînant une forte résistance de contact.", "Le courant nominal qui est dépassé sur les trois phases.", "Une erreur d'émissivité réglée sur la caméra thermique."], a: 1 },
+            { q: "En ressuage (CND), quel est le rôle du 'révélateur' ?",
+              options: ["Nettoyer la pièce avant l'application du pénétrant.", "Extraire par capillarité le pénétrant retenu dans les défauts débouchants pour les rendre visibles.", "Magnétiser la pièce pour détecter les fissures internes.", "Neutraliser chimiquement le pénétrant fluorescent."], a: 1 },
+            { q: "Quel Contrôle Non Destructif (CND) permet de détecter des défauts de compacité (soufflures, inclusions) profonds au cœur d'une soudure ?",
+              options: ["La magnétoscopie.", "Le ressuage coloré.", "La radiographie ou les ultrasons.", "L'endoscopie de surface."], a: 2 },
+            { q: "En tribologie et analyse d'huiles, que traduit une augmentation significative de l'Indice de Viscosité Cinématique d'une huile de réducteur ?",
+              options: ["Une pollution par de l'eau (émulsion).", "Une oxydation sévère de l'huile ou un mélange avec une huile inadaptée.", "Un excellent fonctionnement du filtre à huile.", "Une usure normale des additifs anti-mousse."], a: 1 },
+            { q: "Quelle méthode est utilisée pour équilibrer dynamiquement un rotor sur site (en place) ?",
+              options: ["La méthode des coefficients d'influence (mesure de phase et d'amplitude avec masse d'essai).", "Le lignage laser double tête.", "La méthode de la règle vibrante.", "Le contrôle par courants de Foucault."], a: 0 },
+
+            // --- BLOC 3 : Électrotechnique & Habilitation (21-30) ---
+            { q: "Dans un régime de neutre IT, que se passe-t-il lors du PREMIER défaut d'isolement d'une phase à la masse ?",
+              options: ["Le disjoncteur divisionnaire déclenche instantanément pour protéger les personnes.", "L'installation continue de fonctionner sans danger immédiat, mais le Contrôleur Permanent d'Isolement (CPI) signale l'anomalie.", "Les fusibles du transformateur HT/BT fondent par court-circuit franc.", "La tension des phases saines chute à 0V."], a: 1 },
+            { q: "Quelle est la principale fonction d'un disjoncteur magnétothermique avec une courbe 'D' ?",
+              options: ["Protéger les circuits électroniques sensibles grâce à un déclenchement très rapide.", "Tolérer de fortes pointes de courant au démarrage (ex: gros moteurs ou transfos) sans déclencher intempestivement.", "Protéger uniquement contre les défauts d'isolement (fonction différentielle pure).", "Assurer la commutation des condensateurs de compensation de Cos Phi."], a: 1 },
+            { q: "Sur la plaque signalétique d'un moteur asynchrone, on lit : 230V / 400V. Comment le coupler sur un réseau triphasé 400V entre phases ?",
+              options: ["En Triangle (Δ)", "En Étoile (Y)", "En Zigzag (Z)", "Il est impossible de le brancher sur ce réseau sans transformateur."], a: 1 },
+            { q: "Dans un variateur de fréquence (VFD) moderne pilotant un moteur asynchrone, quel composant convertit la tension continue du bus intermédiaire en tension alternative MLI (PWM) ?",
+              options: ["Le pont de diodes redresseur.", "La self de lissage.", "L'onduleur à transistors IGBT.", "Le transformateur d'isolement."], a: 2 },
+            { q: "Le phénomène d'échauffement anormal des câbles de neutre dans les installations tertiaires ou industrielles modernes est souvent dû :",
+              options: ["Aux courants d'enclenchement des moteurs.", "Aux courants de court-circuit répétitifs.", "À la présence de courants harmoniques de rang 3 (et multiples) qui s'additionnent dans le neutre.", "À une baisse globale de la tension du réseau Enedis."], a: 2 },
+            { q: "Que mesure exactement le Cosinus Phi (Cos φ) dans une installation industrielle ?",
+              options: ["Le rapport entre la puissance réactive (Q) et la puissance apparente (S).", "Le déphasage temporel entre l'onde de tension et l'onde de courant fondamental.", "Le taux de distorsion harmonique global (THD).", "L'efficacité mécanique brute du moteur sur son arbre."], a: 1 }, // Même si techniquement P/S pour le fondamental, le Cos phi est lié au déphasage fond.
+            { q: "Habilitation : Que désigne le symbole 'BR' ?",
+              options: ["Chargé de consignation réseau.", "Chargé d'interventions générales d'entretien et de dépannage (Basse Tension).", "Exécutant non électricien.", "Responsable de travaux sous tension (TST)."], a: 1 },
+            { q: "Pourquoi utilise-t-on un transformateur de séparation de circuits (ex: 230V / 230V) pour alimenter une baladeuse dans une enceinte conductrice exiguë ?",
+              options: ["Pour réduire la tension à 24V et garantir la Très Basse Tension de Sécurité (TBTS).", "Pour isoler galvaniquement le circuit utilisateur de la terre, empêchant ainsi l'électrocution par contact indirect (régime sans terre).", "Pour augmenter le courant disponible en cas de court-circuit.", "Pour transformer le courant alternatif en continu continu."], a: 1 },
+            { q: "Un moteur de 15 kW est démarré en étoile-triangle. Pourquoi ?",
+              options: ["Pour réduire le couple de démarrage qui serait destructif pour la mécanique.", "Pour limiter l'appel de courant sur le réseau (divisé par environ 3) au lancement.", "Pour augmenter sa vitesse finale de rotation de racine de 3.", "Les deux réponses A et B sont conjointement le but de ce démarrage."], a: 3 },
+            { q: "Quel est le risque de raccorder un condensateur de compensation directement aux bornes d'un moteur piloté par un variateur de fréquence ?",
+              options: ["Détruire l'étage de sortie (IGBT) du variateur à cause des pics de courant capacitifs liés aux fronts raides du signal MLI.", "Réduire le couple du moteur à zéro.", "Changer le sens de rotation de façon aléatoire.", "Aucun risque, cela améliore le rendement global."], a: 0 },
+
+            // --- BLOC 4 : Automatisme, Capteurs & Réseaux (31-40) ---
+            { q: "Dans une boucle de régulation PID, quelle est l'action principale de la composante Intégrale (I) ?",
+              options: ["Accélérer la réponse initiale face à un échelon.", "Anticiper les variations brusques de la mesure pour freiner la commande.", "Annuler l'erreur statique (l'écart permanent) en régime établi.", "Générer une oscillation entretenue pour vérifier la stabilité."], a: 2 },
+            { q: "Quelle est la principale différence entre un réseau de terrain Profibus DP et Profinet ?",
+              options: ["Profibus est basé sur Ethernet, Profinet sur une boucle de courant.", "Profinet utilise le standard Ethernet industriel, offrant une bande passante bien supérieure à la liaison série RS-485 du Profibus.", "Profibus ne permet que de la lecture de capteurs, Profinet gère les actionneurs.", "Il n'y a aucune différence, ce sont deux noms commerciaux pour la même technologie."], a: 1 },
+            { q: "En langage Grafcet (SFC), que signifie un 'Saut conditionnel' ou une 'Divergence en OU' ?",
+              options: ["L'activation simultanée de plusieurs séquences parallèles.", "Un choix entre plusieurs évolutions possibles, avec des réceptivités exclusives (A ou B).", "L'arrêt d'urgence inconditionnel du cycle.", "La répétition infinie d'une même étape (boucle infinie)."], a: 1 },
+            { q: "Que désigne un codeur rotatif 'absolu' par rapport à un codeur 'incrémental' ?",
+              options: ["Le codeur absolu perd sa position à la coupure d'alimentation.", "Le codeur absolu délivre une valeur numérique unique pour chaque position angulaire, conservée hors tension.", "Le codeur absolu ne peut tourner que dans un seul sens.", "Le codeur absolu délivre uniquement deux signaux A et B déphasés de 90°."], a: 1 },
+            { q: "Sur un Automate Programmable Industriel (API), qu'est-ce que le 'Watchdog' (Chien de garde) ?",
+              options: ["Un programme antivirus intégré à l'automate.", "Un timer matériel qui déclenche une erreur si le temps de cycle du programme (Scan Time) dépasse une limite critique.", "Une sortie spécifique pour brancher une sirène d'alarme.", "Un mot de passe protégeant l'accès au programme source."], a: 1 },
+            { q: "Un capteur analogique standard transmet son signal en 4-20 mA plutôt qu'en 0-10 V. Quel en est l'avantage technique MAJEUR en milieu industriel ?",
+              options: ["Le signal en courant est insensible aux chutes de tension dues à la longueur des câbles et permet de détecter la rupture de fil (0 mA).", "Le signal en courant permet d'alimenter des moteurs de forte puissance directement.", "Le 4-20 mA est moins cher à produire électroniquement.", "Il n'y a pas d'avantage, le 0-10 V est toujours supérieur."], a: 0 },
+            { q: "Dans le standard IEC 61131-3 pour les API, quel langage est purement graphique et simule des schémas de relais à contacts ?",
+              options: ["ST (Structured Text).", "IL (Instruction List).", "FBD (Function Block Diagram).", "LD (Ladder Diagram)."], a: 3 },
+            { q: "Que signifie le terme 'Fail-Safe' (ex: automate de sécurité ou vanne fail-safe) ?",
+              options: ["Que l'équipement ne tombera jamais en panne.", "Qu'en cas de défaillance de l'équipement ou de l'énergie, le système se place automatiquement dans un état de sécurité (ex: vanne qui se ferme par ressort).", "Qu'il est équipé d'un fusible ultra-rapide.", "Que le programme automate a été validé sans aucun bug."], a: 1 },
+            { q: "Quel protocole réseau industriel utilise le modèle Maître/Esclave et accède souvent aux registres via les adresses 4xxxx (Holding Registers) ?",
+              options: ["EtherCAT.", "CANopen.", "Modbus (RTU ou TCP).", "IO-Link."], a: 2 },
+            { q: "À quoi sert un switch 'Managé' (Managed switch) dans un réseau de contrôle-commande industriel complexe ?",
+              options: ["À simplement connecter plusieurs câbles RJ45 ensemble comme un hub.", "À segmenter le réseau via des VLAN, prioriser le trafic (QoS) et assurer une redondance (ex: Ring topology).", "À convertir la fibre optique en câble cuivre.", "À fournir du 400V aux équipements connectés."], a: 1 },
+
+            // --- BLOC 5 : Hydraulique Proportionnelle & Fluides (41-50) ---
+            { q: "Quel est l'avantage d'une pompe hydraulique à Load Sensing (détection de charge) ?",
+              options: ["Elle ajuste en permanence son débit et sa pression uniquement selon les besoins réels de l'actionneur, économisant énormément d'énergie.", "Elle génère une pression constante maximale quelle que soit la demande, garantissant la force.", "Elle supprime le besoin de filtres sur le circuit de retour.", "Elle refroidit l'huile en la faisant tourner en circuit fermé."], a: 0 },
+            { q: "Dans un distributeur hydraulique proportionnel, à quoi sert le LVDT (Linear Variable Differential Transformer) souvent intégré ?",
+              options: ["À transformer la tension 24V DC en courant AC pour la bobine.", "À mesurer précisément la position du tiroir principal pour assurer un asservissement de position en boucle fermée.", "À mesurer la température de l'huile traversant le distributeur.", "À purger l'air emprisonné dans les conduites."], a: 1 },
+            { q: "La différence entre le phénomène de cavitation et l'aération de l'huile réside principalement dans :",
+              options: ["L'aération est due à des bulles de vapeur d'huile, la cavitation à l'air ambiant.", "La cavitation provient de la vaporisation de l'huile par dépression forte (souvent à l'aspiration), l'aération est une entrée d'air extérieur.", "L'aération détruit le métal plus rapidement que la cavitation.", "Il n'y a aucune différence, ce sont des synonymes."], a: 1 },
+            { q: "Quel type d'accumulateur hydraulique nécessite le respect strict d'une pression de précharge en azote (P0) ?",
+              options: ["L'accumulateur à membrane ou à vessie.", "L'accumulateur à ressort mécanique.", "L'accumulateur à poids.", "Le réservoir d'huile atmosphérique standard."], a: 0 },
+            { q: "Sur un vérin hydraulique supportant une lourde charge verticale en suspension, quel composant est crucial pour empêcher la charge de chuter en cas de rupture de flexible ?",
+              options: ["Un limiteur de pression taré à fond.", "Un clapet anti-retour piloté ou une valve d'équilibrage montée flasquée directement sur le vérin.", "Un accumulateur à vessie de grand volume.", "Un filtre haute pression sur l'alimentation."], a: 1 },
+            { q: "Que signifie une viscosité de l'huile classée 'ISO VG 46' ?",
+              options: ["Elle gèle à -46°C.", "La viscosité cinématique de l'huile est de 46 mm²/s (cSt) mesurée à 40°C.", "Elle supporte une pression maximale de 460 bars.", "Le bidon contient 46 litres d'huile pure."], a: 1 },
+            { q: "Dans un circuit hydraulique fermé (ex: transmission hydrostatique de tracteur), quel est le rôle de la pompe de gavage ?",
+              options: ["Refroidir la carcasse de la pompe principale par l'extérieur.", "Compenser les fuites internes (drainages), maintenir le circuit en pression minimale et renouveler l'huile chaude.", "Augmenter la pression de refoulement au-delà de 500 bars.", "Actionner les distributeurs proportionnels de manière manuelle."], a: 1 },
+            { q: "Pourquoi un moteur hydraulique à pistons radiaux est-il souvent choisi pour faire tourner un treuil lourd ?",
+              options: ["Parce qu'il tourne à très haute vitesse (50 000 tr/min).", "Parce qu'il est extrêmement compact et léger.", "Parce qu'il offre un couple très élevé à faible vitesse, sans nécessiter de réducteur mécanique important.", "Parce qu'il fonctionne avec de l'eau au lieu de l'huile."], a: 2 },
+            { q: "Quel paramètre pilote directement la vitesse de sortie d'un vérin hydraulique standard ?",
+              options: ["La pression du fluide en bars.", "La section de l'orifice de retour vers le bac de vidange.", "Le débit du fluide entrant dans la chambre (en l/min) et la section du piston.", "La viscosité dynamique de l'huile."], a: 2 },
+            { q: "Un joint composite 'Polyuréthane / PTFE' type bague composite avec joint torique pré-contraint offre pour avantage :",
+              options: ["D'être très bon marché pour les circuits basse pression.", "De réduire drastiquement l'effet de broutement (stick-slip) à basse vitesse grâce au faible coefficient de frottement du PTFE.", "De remplacer la tige en acier trempé par du plastique.", "De s'auto-régénérer en chauffant à 120°C."], a: 1 },
+
+            // --- BLOC 6 : Pneumatique & Thermique (51-60) ---
+            { q: "Dans un réseau d'air comprimé, que représente le Point de Rosée sous Pression (PRP) ?",
+              options: ["La pression minimale pour que l'air circule.", "La température à laquelle la vapeur d'eau contenue dans l'air comprimé commence à se condenser en eau liquide.", "Le niveau de saturation en huile du compresseur.", "La température ambiante du local des compresseurs en été."], a: 1 },
+            { q: "Pour dimensionner correctement un réseau d'air comprimé en anneau (boucle), l'objectif principal est de limiter :",
+              options: ["Le diamètre des tuyaux pour faire des économies de matière.", "La vitesse de l'air pour minimiser les pertes de charge (∆P) et garantir une pression homogène.", "Le débit généré par le compresseur à vis.", "L'utilisation de raccords rapides de sécurité."], a: 1 },
+            { q: "Sur un distributeur pneumatique 5/3 à centre fermé, que se passe-t-il si on coupe l'alimentation électrique des bobines alors qu'un vérin vertical porte une charge ?",
+              options: ["Le vérin s'échappe et la charge tombe.", "Le tiroir revient au centre par ressorts, les orifices du vérin sont bloqués, le vérin reste en position (avec légère dérive due à la compressibilité de l'air).", "Le vérin remonte automatiquement en butée haute.", "L'air comprimé est envoyé à l'échappement provoquant un bruit strident."], a: 1 },
+            { q: "Quelle technologie de sécheur d'air utilise-t-on pour atteindre un point de rosée très bas (-40°C), nécessaire en industrie pharmaceutique ?",
+              options: ["Le sécheur frigorifique.", "Le sécheur par adsorption (avec dessiccant régénérable).", "Le séparateur cyclonique centrifuge.", "Le simple filtre à particules 5 microns."], a: 1 },
+            { q: "En thermodynamique des compresseurs, une compression isotherme (théorique) est :",
+              options: ["Celle qui consomme le plus d'énergie.", "Celle où la température de l'air reste constante, consommant moins d'énergie qu'une compression adiabatique.", "Celle où la pression reste constante.", "Impossible à définir mathématiquement."], a: 1 },
+            { q: "À quoi sert un silencieux d'échappement monté sur un distributeur pneumatique ?",
+              options: ["À filtrer les bactéries de l'air ambiant.", "À récupérer l'énergie de l'air sortant pour la réinjecter.", "À réduire le niveau sonore provoqué par la détente brutale de l'air vers l'atmosphère.", "À lubrifier la tige du vérin associé."], a: 2 },
+            { q: "Quel est l'inconvénient principal de la lubrification de l'air comprimé (système FRL classique) dans les installations modernes ?",
+              options: ["Elle protège trop bien les joints toriques qui ne s'usent plus.", "L'huile est rejetée dans l'atmosphère, pollue l'environnement et l'huile peut gommer les tiroirs des distributeurs modernes pré-lubrifiés à vie.", "Elle consomme énormément d'électricité.", "Elle fait geler l'air dans les conduites."], a: 1 },
+            { q: "Un vérin sans tige (ex: à entraînement magnétique ou à bande) est généralement utilisé pour :",
+              options: ["Soulever des charges colossales en vertical.", "Les environnements hautement explosifs (ATEX zone 0).", "Effectuer de longues courses tout en conservant un encombrement hors-tout très réduit par rapport à un vérin classique.", "Remplacer les moteurs pas-à-pas de haute précision de positionnement."], a: 2 },
+            { q: "Si la pression absolue passe de 1 bar à 7 bars (compression isotrope), le volume d'air libre aspiré est divisé par :",
+              options: ["3.5", "6", "7", "14"], a: 2 }, // P1V1 = P2V2 -> 1*V = 7*(V/7)
+            { q: "Sur un schéma pneumatique ISO 1219, le symbole composé d'un triangle blanc pointant vers un circuit représente :",
+              options: ["Un échappement à l'air libre.", "L'arrivée d'air comprimé (source de pression).", "Une pompe hydraulique.", "Un manomètre."], a: 1 },
+
+            // --- BLOC 7 : Mécanique & Matériaux (61-70) ---
+            { q: "Un ajustement H7/g6 est un ajustement :",
+              options: ["Avec serrage garanti (montage à la presse).", "Incertain (parfois libre, parfois serré).", "Tournant (libre, avec jeu garanti).", "Exclusivement réservé aux filetages."], a: 2 },
+            { q: "Pourquoi un roulement à rotule sur rouleaux (ex: série 22000) est-il employé sur le tambour d'un long convoyeur ?",
+              options: ["Pour sa capacité à tourner à très haute vitesse (turbines).", "Parce qu'il compense les défauts d'alignement ou la flexion de l'arbre grâce à la forme sphérique de sa bague externe.", "Parce qu'il ne nécessite aucune lubrification à vie.", "Pour bloquer totalement la translation de l'arbre dans les deux sens de manière rigide."], a: 1 },
+            { q: "En tolérancement géométrique (GPS), que signifie le symbole de la flèche orientée à 45° pointant vers le haut droit ?",
+              options: ["Tolérance de planéité.", "Tolérance de battement circulaire (ou faux-rond).", "Tolérance de perpendicularité.", "Tolérance de cylindricité."], a: 1 },
+            { q: "Quel traitement thermique en surface de l'acier permet d'augmenter fortement sa dureté superficielle (résistance à l'usure) tout en gardant un cœur résilient (tenace) ?",
+              options: ["Le recuit de détente.", "La cémentation suivie d'une trempe.", "L'hyper-trempe suivie d'un revenu.", "L'anodisation dure."], a: 1 },
+            { q: "En soudage TIG (Tungsten Inert Gas), l'électrode en tungstène :",
+              options: ["Fond et sert de métal d'apport primaire.", "Sert à créer l'arc électrique mais ne fond pas (électrode réfractaire).", "Projette un gaz actif pour oxyder le bain de fusion.", "Doit toujours toucher la pièce pendant l'avance pour chauffer."], a: 1 },
+            { q: "Lors de la vérification d'un train d'engrenages droits, que définit le 'Module' (m) ?",
+              options: ["Le ratio entre la largeur de la dent et la vitesse.", "Le rapport du pas diamétral, conditionnant la taille des dents. Deux pignons doivent avoir le même module pour engrener.", "Le type de lubrifiant à utiliser (module 1 = graisse, module 2 = huile).", "Le poids total de la roue dentée en kg."], a: 1 },
+            { q: "Qu'est-ce qu'un joint 'V-ring' utilisé sur un palier ?",
+              options: ["Un joint statique haute pression.", "Un joint à lèvre axiale élastique, monté serré sur l'arbre et frottant contre une face perpendiculaire, souvent utilisé comme déflecteur anti-poussière/eau.", "Une tresse d'étanchéité pour pompe centrifuge.", "Une bague métallique de maintien pour roulement."], a: 1 },
+            { q: "Le phénomène d'usure de 'fretting-corrosion' (corrosion de contact) se produit généralement :",
+              options: ["Sur des surfaces immobiles soumises à des micro-vibrations sous forte charge (ex: portée de roulement).", "À l'intérieur des tuyauteries en PVC soumises aux acides.", "Lors de la fusion de deux métaux non ferreux.", "Uniquement sur des engrenages tournant à très haute vitesse dans un bain d'huile."], a: 0 },
+            { q: "L'emploi d'une vis de classe de qualité 12.9 (symbole sur la tête) indique :",
+              options: ["Une limite de rupture très élevée (1200 MPa) et une forte limite élastique (1080 MPa), c'est une vis à très haute résistance.", "Une vis en alliage d'aluminium mou.", "Une vis en acier inoxydable de type A4.", "Un diamètre de 12 mm et une longueur de 9 cm."], a: 0 },
+            { q: "Sur l'accouplement de deux arbres avec un manchon à plateaux, si les arbres sont parfaitement alignés, quel est le mode de transmission principal du couple ?",
+              options: ["Par le cisaillement pur des boulons d'assemblage.", "Par l'adhérence (frottement) entre les deux faces des plateaux, générée par la tension de serrage des boulons.", "Par la déformation des joints toriques de centrage.", "Par le champ magnétique généré par la rotation."], a: 1 },
+
+            // --- BLOC 8 : Méthodes & Organisation (AMDEC, TPM, PDCA) (71-80) ---
+            { q: "Dans une démarche AMDEC (FMEA), comment calcule-t-on l'IPR (Indice de Priorité du Risque) ou la Criticité (C) ?",
+              options: ["Gravité (G) + Fréquence (F) + Non-Détection (D).", "Gravité (G) x Fréquence (F) x Non-Détection (D).", "MTBF / MTTR x Coût.", "(Temps d'arrêt x Coût des pièces) / Gravité."], a: 1 },
+            { q: "Le concept de 'Maintenance Autonome' est un pilier fondamental de quelle méthode ?",
+              options: ["Six Sigma.", "La TPM (Total Productive Maintenance).", "L'AMDEC Processus.", "Le RCM (Reliability Centered Maintenance)."], a: 1 },
+            { q: "Dans la méthode des 5S, que signifie 'Seiton' (le 2ème S) ?",
+              options: ["Seiri (Débarrasser).", "Seiso (Nettoyer).", "Seiketsu (Standardiser).", "Seiton (Ranger / Situer : une place pour chaque chose)."], a: 3 },
+            { q: "Qu'est-ce que la méthode SMED en milieu industriel ?",
+              options: ["Une méthode pour analyser les risques électriques complexes.", "Une démarche visant à réduire le temps de changement de série (outillage) sur une machine pour augmenter sa flexibilité.", "Un logiciel de supervision en temps réel des températures.", "La procédure standardisée de consignation fluidique."], a: 1 },
+            { q: "Dans un diagramme de cause à effet (Ishikawa ou arêtes de poisson), les '5M' représentent généralement :",
+              options: ["Machine, Maintenance, Module, Manutention, Marketing.", "Matière, Matériel (Machine), Méthode, Milieu, Main d'œuvre.", "Moteur, Mouvement, Moment, Masse, Mesure.", "Management, Monnaie, Motivation, Mindset, Metric."], a: 1 },
+            { q: "Quelle est la principale utilité du cycle PDCA (Roue de Deming) en maintenance ?",
+              options: ["Calculer la fréquence de lubrification des paliers lisses.", "Mettre en œuvre une démarche d'amélioration continue structurée (Plan, Do, Check, Act).", "Remplacer le système GMAO de l'usine.", "Déterminer la criticité financière des équipements."], a: 1 },
+            { q: "Dans l'analyse des temps d'une machine (norme NF E 60-182), le 'Temps requis' correspond à :",
+              options: ["L'ouverture de l'usine sur 365 jours.", "Au temps pendant lequel l'utilisateur exige que le bien soit en état d'accomplir sa fonction requise.", "Au temps exact passé à réparer la machine en un an.", "Au temps de conception initiale par le bureau d'études."], a: 1 },
+            { q: "Lorsqu'on réalise un 'A3' en résolution de problème, que désigne ce terme ?",
+              options: ["Le niveau hiérarchique du technicien responsable.", "Le format de papier sur lequel l'analyse complète du problème (contexte, cause racine, plan d'action) est synthétisée visuellement.", "Un type d'acier utilisé pour les bancs de mesure.", "L'outil informatique d'arbre de défaillance développé par Toyota."], a: 1 },
+            { q: "Quelle méthode s'appuie sur le 'QQOQCCP' en début d'analyse de panne ?",
+              options: ["L'équilibrage des lignes de production.", "L'analyse vibratoire par transformée de Fourier.", "Le posé du problème (Qui, Quoi, Où, Quand, Comment, Combien, Pourquoi) pour circonscrire précisément la défaillance.", "Le calcul de l'épaisseur du film d'huile hydrodynamique."], a: 2 },
+            { q: "Dans la matrice ABC (basée sur Pareto) appliquée aux pièces de rechange, la classe 'A' regroupe typiquement :",
+              options: ["80% des références qui ne représentent que 20% de la valeur totale du stock.", "20% des références qui représentent 80% de la valeur ou de l'importance stratégique du stock.", "Les pièces consommables à très bas coût (vis, écrous).", "Les pièces obsolètes qui doivent être jetées."], a: 1 },
+
+            // --- BLOC 9 : Réglementation, Sécurité & ATEX (81-90) ---
+            { q: "En réglementation ATEX, que définit une 'Zone 21' ?",
+              options: ["Un emplacement où une atmosphère explosive sous forme de nuage de poussières combustibles est présente occasionnellement en fonctionnement normal.", "Une présence permanente de gaz explosif (ex: intérieur de cuve).", "Une zone purement électrique (locaux TGBT).", "Une zone totalement dépourvue de risque explosif."], a: 0 },
+            { q: "Un équipement certifié 'Ex d' pour l'ATEX utilise quel mode de protection ?",
+              options: ["Sécurité intrinsèque (énergie trop faible pour créer une étincelle).", "Enveloppe antidéflagrante (le boîtier résiste à l'explosion interne et empêche la propagation de la flamme à l'extérieur).", "Immersion dans l'huile.", "Surpression interne continue."], a: 1 },
+            { q: "Que signifie le niveau d'intégrité de sécurité 'SIL 3' (Safety Integrity Level) pour une chaîne d'arrêt d'urgence ?",
+              options: ["Qu'il s'agit du niveau le plus faible de fiabilité (1 panne tous les 10 jours).", "Que la boucle possède une fiabilité très élevée, avec une probabilité de défaillance à la sollicitation extrêmement faible (typiquement 10^-4 à 10^-3).", "Que l'automate nécessite 3 alimentations distinctes.", "Que l'équipement est conçu pour les milieux marins profonds."], a: 1 },
+            { q: "Lors de la consignation d'une installation hydraulique haute pression, la 'dissipation' (ou purge des énergies résiduelles) nécessite de :",
+              options: ["Appuyer sur l'arrêt d'urgence du pupitre.", "Débrancher la prise 400V du moteur principal.", "Ouvrir les vannes de by-pass vers le réservoir, et s'assurer que les accumulateurs sont déchargés à pression nulle.", "Changer le filtre de retour."], a: 2 },
+            { q: "Un 'Permis de Feu' est obligatoire avant de démarrer des travaux de :",
+              options: ["Peinture à l'eau dans les bureaux.", "Maintenance informatique sur serveur.", "Soudage, meulage ou découpe au chalumeau en dehors des zones d'atelier spécifiques prévues à cet effet (générant des points chauds).", "Remplacement d'un flexible pneumatique."], a: 2 },
+            { q: "Selon la Directive Machine 2006/42/CE, qui est légalement responsable du marquage CE et de la déclaration de conformité lors de la mise sur le marché d'une machine neuve ?",
+              options: ["L'opérateur de maintenance.", "L'organisme de contrôle indépendant (Apave, Bureau Veritas).", "L'inspecteur du travail.", "Le fabricant ou son mandataire établi dans la communauté européenne."], a: 3 },
+            { q: "Habilitation HT : Le symbole 'HC' désigne :",
+              options: ["Le Haut Commissaire aux travaux électriques.", "Le Chargé de Consignation en Haute Tension.", "Le technicien Hors Catégorie.", "L'habilitation pour l'Hélicoptère de Chantier."], a: 1 },
+            { q: "Face à une victime d'électrisation restée collée à un conducteur sous tension (Basse Tension), quelle est l'action IMMEDIATE vitale ?",
+              options: ["Tirer la victime par les bras à mains nues.", "Couper le courant immédiatement (disjoncteur ou prise) AVANT de toucher la victime, ou à défaut l'écarter avec un objet isolant sec (bois, plastique).", "Pratiquer un massage cardiaque pendant qu'elle est sous tension.", "Jeter un seau d'eau pour la réveiller."], a: 1 },
+            { q: "Qu'est-ce qu'une 'Consignation à clés prisonnières' (type Castell ou Ronis) ?",
+              options: ["Un coffre-fort pour ranger l'outillage coûteux.", "Un système logique mécanique où la clé permettant l'accès à une zone dangereuse ne peut être libérée que si le sectionneur d'alimentation est verrouillé ouvert.", "Un système logiciel de cryptage des données API.", "Une punition pour les techniciens ayant perdu leurs outils."], a: 1 },
+            { q: "L'Analyse des Risques Professionnels de l'entreprise est légalement consignée en France dans quel document obligatoire ?",
+              options: ["Le Plan d'Assurance Qualité (PAQ).", "Le Document Unique d'Évaluation des Risques Professionnels (DUERP).", "Le Registre du Commerce.", "Le Bilan Comptable Annuel."], a: 1 },
+
+            // --- BLOC 10 : Stratégie, GMAO & Industrie 4.0 (91-100) ---
+            { q: "Quelle caractéristique distingue la 'Maintenance Prédictive' (ou prévisionnelle) de la 'Maintenance Conditionnelle' stricte ?",
+              options: ["Il n'y a aucune différence.", "La conditionnelle alerte au franchissement de seuil, la prédictive exploite les historiques, modèles mathématiques ou l'IA pour extrapoler la courbe de dégradation et calculer la durée de vie résiduelle (RUL).", "La prédictive est effectuée au jugé par un technicien expérimenté, la conditionnelle nécessite des capteurs.", "La prédictive est réservée à l'aéronautique."], a: 1 },
+            { q: "En structure de base de données GMAO, qu'est-ce qu'une 'Arborescence Équipement' ?",
+              options: ["Un arbre généalogique des employés de l'usine.", "La décomposition fonctionnelle et topologique de l'usine (Secteur > Ligne > Machine > Sous-ensemble > Composant) permettant de localiser l'historique et les coûts.", "Le diagramme logique du programme de l'automate.", "La liste des fournisseurs de pièces."], a: 1 },
+            { q: "Que signifie le concept de 'Jumeau Numérique' (Digital Twin) en maintenance 4.0 ?",
+              options: ["Avoir deux machines identiques côte à côte en redondance physique.", "La réplique virtuelle dynamique (3D, cinématique, données capteurs) d'un équipement réel, permettant de simuler son comportement et prédire des défaillances.", "Un système de sauvegarde sur le cloud des mots de passe.", "L'obligation d'intervenir en binôme pour la sécurité."], a: 1 },
+            { q: "Dans le protocole IIoT (Industrial Internet of Things), quel standard de messagerie léger basé sur un broker (Publish/Subscribe) est massivement adopté ?",
+              options: ["Modbus RTU", "MQTT (Message Queuing Telemetry Transport)", "FTP (File Transfer Protocol)", "SMTP"], a: 1 },
+            { q: "L'indice de 'Maintenabilité' d'un équipement se définit principalement par :",
+              options: ["La probabilité d'être réparé dans un temps imparti, dans des conditions données, en utilisant des procédures et des moyens prescrits.", "Sa résistance absolue aux chocs mécaniques et à la corrosion saline.", "Le prix de son contrat de garantie constructeur.", "La fréquence à laquelle on doit nettoyer la machine."], a: 0 },
+            { q: "Qu'est-ce qu'un DI (Demande d'Intervention) par rapport à un BT/OT (Bon de Travail / Ordre de Travail) en GMAO ?",
+              options: ["Le DI est un diagnostic interne, l'OT est destiné au sous-traitant.", "Le DI est le signalement d'une anomalie par la production, l'OT est le document technique planifié et valorisé ordonnant sa réparation par la maintenance.", "Ce sont exactement les mêmes documents avec des noms différents.", "Le DI sert uniquement aux achats de pièces."], a: 1 },
+            { q: "Pourquoi implémenter le protocole IO-Link au niveau des capteurs de base d'une machine ?",
+              options: ["Pour fournir une alimentation 400V aux gros moteurs sans utiliser de contacteurs.", "Pour remplacer les tuyaux pneumatiques par des câbles.", "Pour permettre un paramétrage à distance, remonter des données de diagnostic (encrassement, température) et simplifier le câblage via des concentrateurs standards.", "Pour éviter d'utiliser des automates programmables."], a: 2 },
+            { q: "L'analyse d'une défaillance révèle que 'la stratégie de maintenance en place était inadaptée, le technicien compétent, et le temps de réparation nominal'. Quel axe d'amélioration prioriser ?",
+              options: ["Faire une formation d'habilitation électrique au technicien.", "Revoir l'AMDEC et le plan de maintenance préventive de l'équipement dans le bureau des Méthodes Maintenance.", "Changer de logiciel GMAO.", "Réduire le salaire du responsable production."], a: 1 },
+            { q: "Le concept de 'Design for Maintenance' (Concevoir pour maintenir) s'applique lors de :",
+              options: ["La fin de vie de la machine pour son recyclage.", "L'exécution d'un changement de roulement sur site.", "La phase d'ingénierie et d'étude de la machine, pour garantir l'accessibilité, la modularité et la sécurité des futures interventions.", "La facturation du client après un dépannage."], a: 2 },
+            { q: "Finalement, selon le paradigme de l'industrie moderne, la Maintenance n'est plus considérée comme un 'Centre de Coût', mais comme :",
+              options: ["Un fardeau administratif imposé par l'état.", "Un Centre de Profit contribuant directement à la création de valeur en maximisant la disponibilité, la qualité et la sécurité des actifs de production.", "Un service annexe purement dédié au nettoyage.", "Une entité indépendante de la stratégie globale de l'entreprise."], a: 1 }
+        ];
+
+        // Lancement et gestion du test
         let currentIndex = 0;
         let score = 0;
+        const total = questionsList.length; // 100
 
-        // Matrice secrète des réponses validées par l'Intelligence Artificielle
-        const matrixAnswers = 
-            "BBAABACBBA" + "BBABABBBAB" + "BBBBBABCBA" + "AABABCBBBA" + "ABBBBABBBB" + 
-            "ABBBAABBBA" + "BBBAABABBB" + "AABBBBBBBA" + "AAABABABBB" + "BBABAAABBB";
+        // Mélange aléatoire du tableau des questions pour garantir que le test change (Optionnel)
+        // Pour cet usage expert, on le laisse séquentiel par blocs thématiques
+        // questionsList.sort(() => Math.random() - 0.5);
 
-        const letterMap = { 'A': 0, 'B': 1, 'C': 2, 'D': 3 };
-
-        // Parseur du texte Brut vers un Objet structuré
-        function parseQCM() {
-            const lines = rawText.split('\n');
-            let currentQ = null;
-
-            for (let line of lines) {
-                line = line.trim();
-                if (/^\d+\./.test(line)) {
-                    if (currentQ) questionsList.push(currentQ);
-                    currentQ = { text: line, options: [], correct: -1 };
-                } else if (/^[A-D]\)/.test(line) && currentQ) {
-                    currentQ.options.push(line);
-                }
-            }
-            if (currentQ) questionsList.push(currentQ);
-
-            // Assigner les réponses correctes depuis la Matrice
-            questionsList.forEach((q, idx) => {
-                if(idx < matrixAnswers.length) {
-                    q.correct = letterMap[matrixAnswers[idx]];
-                }
-            });
-        }
-
-        // Navigation entre les écrans
         function switchScreen(screenId) {
             document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
             document.getElementById(screenId).classList.add('active');
         }
 
         function startQuiz() {
-            parseQCM();
             switchScreen('quiz-screen');
             renderQuestion();
         }
 
         function renderQuestion() {
             const q = questionsList[currentIndex];
-            document.getElementById('question-text').innerText = q.text;
+            document.getElementById('question-text').innerText = `${currentIndex + 1}. ${q.q}`;
             
             const grid = document.getElementById('options-grid');
-            grid.innerHTML = ''; // Clear previous
+            grid.innerHTML = ''; // Nettoyage
 
             q.options.forEach((optText, i) => {
                 const btn = document.createElement('button');
@@ -981,20 +569,20 @@ D) Attendre que l'accident arrive pour agir
             const q = questionsList[currentIndex];
             const buttons = document.querySelectorAll('.option-btn');
             
-            // Disable tous les boutons après le clic
+            // Verrouiller tous les boutons après sélection
             buttons.forEach(b => b.disabled = true);
 
-            // Vérifier réponse
-            if (selectedIndex === q.correct) {
+            // Vérification
+            if (selectedIndex === q.a) {
                 selectedBtn.classList.add('correct');
                 score++;
             } else {
                 selectedBtn.classList.add('wrong');
-                // Surligner la bonne réponse en vert
-                if(buttons[q.correct]) buttons[q.correct].classList.add('correct');
+                // Surligner la vraie réponse en vert
+                if(buttons[q.a]) buttons[q.a].classList.add('correct');
             }
 
-            // Afficher le bouton "Suivant"
+            // Réveiller le bouton suivant
             const nextBtn = document.getElementById('next-btn');
             nextBtn.disabled = false;
             nextBtn.style.opacity = '1';
@@ -1002,7 +590,7 @@ D) Attendre que l'accident arrive pour agir
 
         function nextQuestion() {
             currentIndex++;
-            if (currentIndex < questionsList.length) {
+            if (currentIndex < total) {
                 renderQuestion();
             } else {
                 showResults();
@@ -1010,25 +598,34 @@ D) Attendre que l'accident arrive pour agir
         }
 
         function updateHUD() {
-            const progress = (currentIndex / questionsList.length) * 100;
+            const progress = (currentIndex / total) * 100;
             document.getElementById('progress-bar').style.width = `${progress}%`;
-            document.getElementById('stats-display').innerText = `${currentIndex + 1} / ${questionsList.length}`;
+            document.getElementById('stats-display').innerText = `${currentIndex + 1} / ${total}`;
         }
 
         function showResults() {
             switchScreen('result-screen');
             document.getElementById('progress-bar').style.width = `100%`;
-            document.getElementById('stats-display').innerText = `${questionsList.length} / ${questionsList.length}`;
+            document.getElementById('stats-display').innerText = `${total} / ${total}`;
             
-            const percent = Math.round((score / questionsList.length) * 100);
+            const percent = Math.round((score / total) * 100);
             document.getElementById('final-score').innerText = `${percent}%`;
 
             let rank = "";
             let color = "";
-            if (percent < 50) { rank = "Technicien Débutant"; color = "var(--neon-red)"; }
-            else if (percent < 75) { rank = "Opérateur Confirmé"; color = "var(--neon-cyan)"; }
-            else if (percent < 90) { rank = "Expert en Maintenance"; color = "var(--neon-green)"; }
-            else { rank = "Maître Cyber-Ingénieur"; color = "var(--neon-magenta)"; }
+            if (percent < 50) { 
+                rank = "Recrue en Formation"; 
+                color = "var(--text-dim)"; 
+            } else if (percent < 75) { 
+                rank = "Technicien Supérieur"; 
+                color = "var(--neon-secondary)"; 
+            } else if (percent < 90) { 
+                rank = "Ingénieur Fiabiliste"; 
+                color = "var(--neon-primary)"; 
+            } else { 
+                rank = "Architecte Cyber-Maintenance (Élite)"; 
+                color = "var(--neon-green)"; 
+            }
 
             const rankEl = document.getElementById('final-rank');
             rankEl.innerText = `Rang: ${rank}`;
