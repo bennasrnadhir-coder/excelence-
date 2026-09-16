@@ -1,1478 +1,1040 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>PROTOCOLE EXCELLENCE – SYMÉTRIE FACIALE</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600;700;900&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --gold: #C9A84C;
-    --gold-light: #E8C97A;
-    --gold-pale: #F5E6B8;
-    --gold-dark: #8B6914;
-    --black: #050505;
-    --black-soft: #0D0D0D;
-    --black-card: #111111;
-    --black-border: #1A1A1A;
-    --text-primary: #F0E6C8;
-    --text-secondary: #A08040;
-    --text-dim: #5A4A2A;
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    background-color: var(--black);
-    color: var(--text-primary);
-    font-family: 'Cormorant Garamond', serif;
-    min-height: 100vh;
-    overflow-x: hidden;
-    position: relative;
-  }
-
-  /* === NOISE TEXTURE OVERLAY === */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: 0;
-    opacity: 0.6;
-  }
-
-  /* === GOLD RADIAL GLOW === */
-  body::after {
-    content: '';
-    position: fixed;
-    top: -20%;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 80vw;
-    height: 60vh;
-    background: radial-gradient(ellipse at center, rgba(201,168,76,0.06) 0%, transparent 70%);
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  /* === HEADER === */
-  .hero {
-    position: relative;
-    z-index: 1;
-    text-align: center;
-    padding: 60px 24px 48px;
-    border-bottom: 1px solid rgba(201,168,76,0.15);
-  }
-
-  .hero-badge {
-    display: inline-block;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 0.4em;
-    color: var(--gold);
-    text-transform: uppercase;
-    border: 1px solid rgba(201,168,76,0.3);
-    padding: 6px 18px;
-    margin-bottom: 32px;
-    animation: fadeInDown 0.8s ease both;
-  }
-
-  .hero-title {
-    font-family: 'Cinzel', serif;
-    font-size: clamp(22px, 5vw, 38px);
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    line-height: 1.2;
-    color: var(--gold-light);
-    animation: fadeInDown 0.9s ease 0.1s both;
-    margin-bottom: 16px;
-  }
-
-  .hero-title span {
-    display: block;
-    font-size: clamp(14px, 3vw, 20px);
-    font-weight: 400;
-    letter-spacing: 0.25em;
-    color: var(--gold);
-    margin-top: 8px;
-  }
-
-  .gold-line {
-    width: 80px;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    margin: 20px auto;
-    animation: fadeIn 1s ease 0.4s both;
-  }
-
-  .hero-tagline {
-    font-size: clamp(16px, 3vw, 22px);
-    font-style: italic;
-    color: var(--text-secondary);
-    font-weight: 300;
-    line-height: 1.6;
-    max-width: 480px;
-    margin: 0 auto 32px;
-    animation: fadeIn 1s ease 0.5s both;
-  }
-
-  .hero-meta {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 11px;
-    letter-spacing: 0.2em;
-    color: var(--text-dim);
-    text-transform: uppercase;
-    animation: fadeIn 1s ease 0.7s both;
-  }
-
-  /* === TIMER BAR === */
-  .session-info {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    justify-content: center;
-    gap: 40px;
-    padding: 28px 24px;
-    border-bottom: 1px solid rgba(201,168,76,0.08);
-    animation: fadeIn 1s ease 0.8s both;
-  }
-
-  .session-stat {
-    text-align: center;
-  }
-
-  .session-stat .value {
-    font-family: 'Cinzel', serif;
-    font-size: 28px;
-    color: var(--gold-light);
-    display: block;
-  }
-
-  .session-stat .label {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 10px;
-    letter-spacing: 0.2em;
-    color: var(--text-dim);
-    text-transform: uppercase;
-    margin-top: 4px;
-    display: block;
-  }
-
-  .session-divider {
-    width: 1px;
-    background: rgba(201,168,76,0.2);
-    height: 50px;
-    align-self: center;
-  }
-
-  /* === MANTRA === */
-  .mantra-block {
-    position: relative;
-    z-index: 1;
-    margin: 0 16px 32px;
-    padding: 24px 28px;
-    background: linear-gradient(135deg, rgba(201,168,76,0.08) 0%, rgba(201,168,76,0.03) 100%);
-    border: 1px solid rgba(201,168,76,0.2);
-    border-left: 3px solid var(--gold);
-    animation: fadeIn 1s ease 1s both;
-  }
-
-  .mantra-block p {
-    font-size: 17px;
-    font-style: italic;
-    line-height: 1.7;
-    color: var(--text-primary);
-    font-weight: 300;
-  }
-
-  .mantra-block cite {
-    display: block;
-    margin-top: 10px;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 10px;
-    letter-spacing: 0.2em;
-    color: var(--gold);
-    text-transform: uppercase;
-    font-style: normal;
-  }
-
-  /* === POSTURE CHECK === */
-  .posture-check {
-    position: relative;
-    z-index: 1;
-    margin: 0 16px 40px;
-    padding: 20px 24px;
-    background: rgba(201,168,76,0.05);
-    border: 1px solid rgba(201,168,76,0.15);
-    border-radius: 2px;
-  }
-
-  .posture-check h3 {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 10px;
-    letter-spacing: 0.3em;
-    color: var(--gold);
-    text-transform: uppercase;
-    margin-bottom: 14px;
-  }
-
-  .check-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-
-  .check-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    font-size: 13px;
-    color: var(--text-primary);
-    line-height: 1.5;
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 300;
-  }
-
-  .check-item::before {
-    content: '◆';
-    color: var(--gold);
-    font-size: 8px;
-    flex-shrink: 0;
-    margin-top: 3px;
-  }
-
-  /* === SECTION === */
-  .section {
-    position: relative;
-    z-index: 1;
-    padding: 0 16px 48px;
-  }
-
-  .phase-header {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    margin-bottom: 28px;
-    padding: 24px 0 16px;
-    border-top: 1px solid rgba(201,168,76,0.12);
-  }
-
-  .phase-number {
-    font-family: 'Cinzel', serif;
-    font-size: 48px;
-    font-weight: 900;
-    color: rgba(201,168,76,0.12);
-    line-height: 1;
-    flex-shrink: 0;
-  }
-
-  .phase-info {}
-
-  .phase-label {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 10px;
-    letter-spacing: 0.3em;
-    color: var(--gold);
-    text-transform: uppercase;
-    display: block;
-    margin-bottom: 4px;
-  }
-
-  .phase-title {
-    font-family: 'Cinzel', serif;
-    font-size: clamp(15px, 3.5vw, 20px);
-    font-weight: 600;
-    color: var(--gold-light);
-    letter-spacing: 0.04em;
-    line-height: 1.3;
-  }
-
-  .phase-duration {
-    font-size: 13px;
-    color: var(--text-dim);
-    font-style: italic;
-    margin-top: 4px;
-    display: block;
-  }
-
-  /* === EXERCISE CARD === */
-  .exercise-card {
-    background: var(--black-card);
-    border: 1px solid var(--black-border);
-    border-top: 2px solid var(--gold);
-    margin-bottom: 20px;
-    position: relative;
-    overflow: hidden;
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
-  }
-
-  .exercise-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), var(--gold-dark));
-  }
-
-  .exercise-card:active {
-    border-color: var(--gold);
-    box-shadow: 0 0 20px rgba(201,168,76,0.1);
-  }
-
-  .card-header {
-    padding: 20px 20px 0;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 12px;
-  }
-
-  .card-title-group {}
-
-  .card-num {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 10px;
-    letter-spacing: 0.25em;
-    color: var(--text-dim);
-    text-transform: uppercase;
-    display: block;
-    margin-bottom: 4px;
-  }
-
-  .card-title {
-    font-family: 'Cinzel', serif;
-    font-size: clamp(13px, 3.5vw, 16px);
-    font-weight: 600;
-    color: var(--gold-light);
-    letter-spacing: 0.05em;
-    line-height: 1.3;
-  }
-
-  .card-timer {
-    flex-shrink: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    background: rgba(201,168,76,0.08);
-    border: 1px solid rgba(201,168,76,0.2);
-    padding: 8px 12px;
-    min-width: 60px;
-    text-align: center;
-  }
-
-  .timer-value {
-    font-family: 'Cinzel', serif;
-    font-size: 18px;
-    color: var(--gold-light);
-    line-height: 1;
-  }
-
-  .timer-unit {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 9px;
-    letter-spacing: 0.15em;
-    color: var(--text-dim);
-    text-transform: uppercase;
-    margin-top: 2px;
-  }
-
-  .card-body {
-    padding: 16px 20px 20px;
-  }
-
-  .card-targets {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 16px;
-  }
-
-  .target-tag {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 9px;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--gold-dark);
-    border: 1px solid rgba(139,105,20,0.4);
-    padding: 3px 8px;
-    background: rgba(139,105,20,0.08);
-  }
-
-  .card-divider {
-    height: 1px;
-    background: linear-gradient(90deg, rgba(201,168,76,0.2), transparent);
-    margin-bottom: 16px;
-  }
-
-  .instructions-title {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 9px;
-    letter-spacing: 0.3em;
-    color: var(--gold);
-    text-transform: uppercase;
-    margin-bottom: 12px;
-  }
-
-  .instruction-steps {
-    list-style: none;
-    margin-bottom: 16px;
-  }
-
-  .instruction-steps li {
-    position: relative;
-    padding-left: 20px;
-    font-size: 15px;
-    line-height: 1.7;
-    color: var(--text-primary);
-    font-weight: 300;
-    margin-bottom: 8px;
-  }
-
-  .instruction-steps li::before {
-    content: attr(data-step);
-    position: absolute;
-    left: 0;
-    font-family: 'Cinzel', serif;
-    font-size: 11px;
-    color: var(--gold);
-    font-weight: 600;
-    top: 4px;
-  }
-
-  .highlight-box {
-    background: rgba(201,168,76,0.05);
-    border-left: 2px solid var(--gold-dark);
-    padding: 10px 14px;
-    margin-bottom: 14px;
-    font-size: 13px;
-    color: var(--text-secondary);
-    font-style: italic;
-    line-height: 1.6;
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 300;
-  }
-
-  .objectives-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-top: 14px;
-  }
-
-  .objective {
-    padding: 10px 12px;
-    border: 1px solid rgba(201,168,76,0.12);
-    background: rgba(5,5,5,0.5);
-  }
-
-  .objective-label {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 8px;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 4px;
-    display: block;
-  }
-
-  .objective-text {
-    font-size: 12px;
-    color: var(--text-primary);
-    line-height: 1.5;
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 300;
-  }
-
-  /* === REMINDER STRIP === */
-  .reminder-strip {
-    position: relative;
-    z-index: 1;
-    margin: 0 16px 28px;
-    padding: 18px 20px;
-    background: linear-gradient(135deg, rgba(201,168,76,0.1), rgba(201,168,76,0.04));
-    border: 1px solid rgba(201,168,76,0.25);
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-
-  .reminder-icon {
-    font-size: 20px;
-    flex-shrink: 0;
-    color: var(--gold);
-  }
-
-  .reminder-text {
-    font-size: 14px;
-    color: var(--text-primary);
-    line-height: 1.5;
-    font-style: italic;
-  }
-
-  .reminder-text strong {
-    font-style: normal;
-    color: var(--gold-light);
-    font-weight: 600;
-  }
-
-  /* === PROGRESS SECTION === */
-  .progress-section {
-    position: relative;
-    z-index: 1;
-    padding: 0 16px 48px;
-  }
-
-  .progress-header {
-    text-align: center;
-    margin-bottom: 28px;
-    padding-top: 24px;
-    border-top: 1px solid rgba(201,168,76,0.12);
-  }
-
-  .progress-header h2 {
-    font-family: 'Cinzel', serif;
-    font-size: clamp(16px, 4vw, 22px);
-    color: var(--gold-light);
-    letter-spacing: 0.1em;
-    font-weight: 600;
-  }
-
-  .milestones {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  .milestone {
-    display: flex;
-    gap: 16px;
-    align-items: flex-start;
-  }
-
-  .milestone-week {
-    flex-shrink: 0;
-    width: 52px;
-    text-align: center;
-  }
-
-  .milestone-week .wk {
-    font-family: 'Cinzel', serif;
-    font-size: 11px;
-    color: var(--gold);
-    display: block;
-  }
-
-  .milestone-week .num {
-    font-family: 'Cinzel', serif;
-    font-size: 20px;
-    color: var(--gold-light);
-    line-height: 1;
-  }
-
-  .milestone-connector {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    flex-shrink: 0;
-  }
-
-  .milestone-dot {
-    width: 10px;
-    height: 10px;
-    background: var(--gold);
-    border-radius: 50%;
-    flex-shrink: 0;
-    margin-top: 4px;
-    box-shadow: 0 0 8px rgba(201,168,76,0.4);
-  }
-
-  .milestone-line {
-    width: 1px;
-    flex: 1;
-    background: linear-gradient(to bottom, var(--gold-dark), transparent);
-    margin-top: 4px;
-    min-height: 30px;
-  }
-
-  .milestone-content {
-    padding-bottom: 20px;
-    flex: 1;
-  }
-
-  .milestone-title {
-    font-family: 'Cinzel', serif;
-    font-size: 13px;
-    color: var(--gold-light);
-    margin-bottom: 4px;
-  }
-
-  .milestone-desc {
-    font-size: 13px;
-    color: var(--text-secondary);
-    line-height: 1.6;
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 300;
-  }
-
-  /* === VISUALIZATION === */
-  .visualization-block {
-    position: relative;
-    z-index: 1;
-    margin: 0 16px 48px;
-    padding: 32px 28px;
-    background: linear-gradient(135deg, rgba(201,168,76,0.07), rgba(0,0,0,0));
-    border: 1px solid rgba(201,168,76,0.2);
-    text-align: center;
-  }
-
-  .viz-ornament {
-    font-family: 'Cinzel', serif;
-    font-size: 24px;
-    color: var(--gold);
-    opacity: 0.5;
-    margin-bottom: 16px;
-    letter-spacing: 0.3em;
-  }
-
-  .viz-title {
-    font-family: 'Cinzel', serif;
-    font-size: clamp(14px, 3.5vw, 18px);
-    color: var(--gold-light);
-    letter-spacing: 0.1em;
-    margin-bottom: 16px;
-  }
-
-  .viz-text {
-    font-size: 16px;
-    font-style: italic;
-    line-height: 1.8;
-    color: var(--text-primary);
-    font-weight: 300;
-    max-width: 380px;
-    margin: 0 auto;
-  }
-
-  /* === FOOTER === */
-  .footer {
-    position: relative;
-    z-index: 1;
-    text-align: center;
-    padding: 40px 24px 60px;
-    border-top: 1px solid rgba(201,168,76,0.1);
-  }
-
-  .footer-ornament {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    justify-content: center;
-    margin-bottom: 20px;
-  }
-
-  .footer-ornament span {
-    color: var(--gold);
-    font-size: 14px;
-    opacity: 0.6;
-    letter-spacing: 0.3em;
-    font-family: 'Cinzel', serif;
-  }
-
-  .footer-line {
-    flex: 1;
-    max-width: 60px;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.3));
-  }
-
-  .footer-line.right {
-    background: linear-gradient(90deg, rgba(201,168,76,0.3), transparent);
-  }
-
-  .footer-text {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 11px;
-    letter-spacing: 0.2em;
-    color: var(--text-dim);
-    text-transform: uppercase;
-    line-height: 2;
-  }
-
-  .footer-text strong {
-    color: var(--gold);
-    font-weight: 500;
-  }
-
-  /* === ANIMATIONS === */
-  @keyframes fadeInDown {
-    from { opacity: 0; transform: translateY(-16px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-
-  .gold-ornament {
-    text-align: center;
-    color: var(--gold);
-    font-size: 14px;
-    letter-spacing: 0.5em;
-    opacity: 0.4;
-    margin: 8px 0 28px;
-    font-family: 'Cinzel', serif;
-  }
-
-  .breathing-indicator {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 11px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--gold-dark);
-    padding: 6px 14px;
-    border: 1px solid rgba(139,105,20,0.3);
-    margin-bottom: 12px;
-  }
-
-  .breathing-dot {
-    width: 6px;
-    height: 6px;
-    background: var(--gold);
-    border-radius: 50%;
-    animation: breathe 4s ease-in-out infinite;
-  }
-
-  @keyframes breathe {
-    0%, 100% { transform: scale(1); opacity: 1; }
-    50% { transform: scale(1.5); opacity: 0.5; }
-  }
-
-  .warning-note {
-    position: relative;
-    z-index: 1;
-    margin: 0 16px 32px;
-    padding: 16px 20px;
-    background: rgba(0,0,0,0.5);
-    border: 1px solid rgba(201,168,76,0.1);
-    font-family: 'Montserrat', sans-serif;
-    font-size: 12px;
-    color: var(--text-dim);
-    line-height: 1.7;
-    text-align: center;
-    font-style: italic;
-  }
-
-  /* scrollbar */
-  ::-webkit-scrollbar { width: 4px; }
-  ::-webkit-scrollbar-track { background: var(--black); }
-  ::-webkit-scrollbar-thumb { background: var(--gold-dark); }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interface de Maintenance Avancée - QCM</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-base: #03040b;
+            --panel-bg: rgba(9, 14, 23, 0.85);
+            --neon-cyan: #00f3ff;
+            --neon-magenta: #bc13fe;
+            --neon-green: #00ff66;
+            --neon-red: #ff0055;
+            --text-main: #e0e6ed;
+            --text-dim: #738496;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Rajdhani', sans-serif;
+            background-color: var(--bg-base);
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(0, 243, 255, 0.08), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(188, 19, 254, 0.08), transparent 25%);
+            color: var(--text-main);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Effet de grille holographique en fond */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(rgba(0, 243, 255, 0.03) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(0, 243, 255, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .hud-container {
+            width: 90%;
+            max-width: 900px;
+            height: 85vh;
+            background: var(--panel-bg);
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.1), inset 0 0 20px rgba(0, 243, 255, 0.05);
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Décorations HUD */
+        .hud-corner {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border: 2px solid var(--neon-cyan);
+        }
+        .hud-corner.tl { top: -1px; left: -1px; border-right: none; border-bottom: none; }
+        .hud-corner.tr { top: -1px; right: -1px; border-left: none; border-bottom: none; }
+        .hud-corner.bl { bottom: -1px; left: -1px; border-right: none; border-top: none; }
+        .hud-corner.br { bottom: -1px; right: -1px; border-left: none; border-top: none; }
+
+        header {
+            padding: 20px 30px;
+            border-bottom: 1px solid rgba(0, 243, 255, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Orbitron', sans-serif;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+        }
+
+        .progress-container {
+            width: 200px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: inset 0 0 5px #000;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: var(--neon-cyan);
+            box-shadow: 0 0 10px var(--neon-cyan);
+            transition: width 0.4s ease;
+        }
+
+        .stats {
+            font-size: 1.1rem;
+            color: var(--neon-magenta);
+            font-weight: 600;
+            text-shadow: 0 0 8px rgba(188, 19, 254, 0.5);
+        }
+
+        main {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .screen {
+            display: none;
+            flex-direction: column;
+            height: 100%;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        .question-text {
+            font-size: 1.4rem;
+            margin-bottom: 30px;
+            line-height: 1.4;
+            color: #fff;
+            border-left: 4px solid var(--neon-magenta);
+            padding-left: 15px;
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            color: var(--text-main);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.2rem;
+            padding: 15px 20px;
+            text-align: left;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-btn:hover {
+            background: rgba(0, 243, 255, 0.1);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
+            transform: translateX(10px);
+        }
+
+        .option-btn.correct {
+            background: rgba(0, 255, 102, 0.15);
+            border-color: var(--neon-green);
+            color: #fff;
+            box-shadow: 0 0 20px rgba(0, 255, 102, 0.4);
+        }
+
+        .option-btn.wrong {
+            background: rgba(255, 0, 85, 0.15);
+            border-color: var(--neon-red);
+            color: #fff;
+            box-shadow: 0 0 20px rgba(255, 0, 85, 0.4);
+        }
+
+        .option-btn:disabled {
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-cyber {
+            align-self: flex-end;
+            margin-top: 30px;
+            padding: 12px 30px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            color: #fff;
+            background: transparent;
+            border: 2px solid var(--neon-cyan);
+            border-radius: 5px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.2), inset 0 0 10px rgba(0, 243, 255, 0.1);
+        }
+
+        .btn-cyber:hover {
+            background: var(--neon-cyan);
+            color: #000;
+            box-shadow: 0 0 20px var(--neon-cyan), inset 0 0 10px #fff;
+        }
+
+        .btn-cyber:disabled {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Écran de démarrage & Résultat */
+        .center-screen {
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .center-screen p {
+            font-size: 1.2rem;
+            color: var(--text-dim);
+            max-width: 600px;
+            margin: 20px auto 40px;
+        }
+
+        .score-display {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 20px rgba(0, 243, 255, 0.6);
+            margin-bottom: 10px;
+        }
+
+        .rank-display {
+            font-size: 2rem;
+            color: var(--neon-magenta);
+            margin-bottom: 40px;
+            text-shadow: 0 0 15px rgba(188, 19, 254, 0.6);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Scrollbar custom */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-base); }
+        ::-webkit-scrollbar-thumb { background: var(--neon-cyan); border-radius: 4px; }
+    </style>
 </head>
 <body>
 
-<!-- ======== HERO ======== -->
-<header class="hero">
-  <div class="hero-badge">Programme Avancé · Rééducation Oro-Faciale</div>
-  <h1 class="hero-title">
-    PROTOCOLE EXCELLENCE
-    <span>Symétrie Faciale & Définition Mandibulaire</span>
-  </h1>
-  <div class="gold-line"></div>
-  <p class="hero-tagline">
-    « Ton visage n'attend pas — il se sculpte chaque soir, avec intention et précision. »
-  </p>
-  <p class="hero-meta">Protocole quotidien · Soir, muscles chauds · 10–12 minutes</p>
-</header>
+    <div class="hud-container">
+        <div class="hud-corner tl"></div>
+        <div class="hud-corner tr"></div>
+        <div class="hud-corner bl"></div>
+        <div class="hud-corner br"></div>
 
-<!-- ======== STATS ======== -->
-<div class="session-info">
-  <div class="session-stat">
-    <span class="value">5</span>
-    <span class="label">Phases</span>
-  </div>
-  <div class="session-divider"></div>
-  <div class="session-stat">
-    <span class="value">12</span>
-    <span class="label">Exercices</span>
-  </div>
-  <div class="session-divider"></div>
-  <div class="session-stat">
-    <span class="value">~11</span>
-    <span class="label">Minutes</span>
-  </div>
-  <div class="session-divider"></div>
-  <div class="session-stat">
-    <span class="value">6</span>
-    <span class="label">Mois</span>
-  </div>
-</div>
+        <header>
+            <h1>SYS.MAINTENANCE_QCM</h1>
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <div class="stats" id="stats-display">0 / 100</div>
+        </header>
 
-<!-- ======== MANTRA ======== -->
-<div class="mantra-block">
-  <p>Avant de commencer : tu n'effectues pas de simples exercices. Tu reprogrammes la biomécanique de ton visage, réorganises la posture de ta colonne cervicale, et cisèles la géométrie de ta mâchoire. Chaque mouvement est un acte de précision architecturale.</p>
-  <cite>— Protocole Excellence · Niveau Avancé</cite>
-</div>
+        <main>
+            <!-- Écran de Démarrage -->
+            <div class="screen center-screen active" id="start-screen">
+                <h2 style="font-size: 2.5rem; color: var(--neon-cyan);">Initialisation du test</h2>
+                <p>Bienvenue Opérateur. Ce module d'évaluation comprend 100 questions de niveau SP1.1 à SP1.4 extraites des directives officielles. Préparez-vous à l'analyse de vos compétences techniques.</p>
+                <button class="btn-cyber" onclick="startQuiz()">Lancer le Diagnostic</button>
+            </div>
 
-<!-- ======== POSTURE CHECK ======== -->
-<div class="posture-check">
-  <h3>◆ Check Posture Initial — Avant Chaque Séance</h3>
-  <div class="check-grid">
-    <div class="check-item">Langue au palais, large et plate</div>
-    <div class="check-item">Dents légèrement écartées (1–2 mm)</div>
-    <div class="check-item">Lèvres jointes, en contact doux</div>
-    <div class="check-item">Tête en extension axiale (menton rentré)</div>
-    <div class="check-item">Épaules basses, ouvertes</div>
-    <div class="check-item">Respiration nasale exclusive</div>
-  </div>
-</div>
+            <!-- Écran de QCM -->
+            <div class="screen" id="quiz-screen">
+                <div class="question-text" id="question-text">Chargement des données...</div>
+                <div class="options-grid" id="options-grid">
+                    <!-- Boutons injectés via JS -->
+                </div>
+                <button class="btn-cyber" id="next-btn" onclick="nextQuestion()" disabled>Suivant ></button>
+            </div>
 
-<!-- ======================================================
-     PHASE 1 : LIBÉRATION
-===================================================== -->
-<section class="section">
-  <div class="phase-header">
-    <div class="phase-number">01</div>
-    <div class="phase-info">
-      <span class="phase-label">Phase I</span>
-      <div class="phase-title">Libération & Décompression Articulaire</div>
-      <span class="phase-duration">Durée : ~2 min · Objectif : dénouer, recentrer</span>
-    </div>
-  </div>
-
-  <!-- EX 1 -->
-  <div class="exercise-card">
-    <div class="card-header">
-      <div class="card-title-group">
-        <span class="card-num">Exercice 01</span>
-        <div class="card-title">Décompression ATM & Massage Ptérygoïdien</div>
-      </div>
-      <div class="card-timer">
-        <span class="timer-value">60</span>
-        <span class="timer-unit">sec</span>
-      </div>
-    </div>
-    <div class="card-body">
-      <div class="card-targets">
-        <span class="target-tag">ATM gauche</span>
-        <span class="target-tag">Ptérygoïdiens</span>
-        <span class="target-tag">Masséters</span>
-      </div>
-      <div class="card-divider"></div>
-      <div class="instructions-title">▸ Protocole d'exécution</div>
-      <ol class="instruction-steps">
-        <li data-step="1">Place les deux pouces sous les angles mandibulaires (mâchoire basse, côtés). Referme les quatre doigts sur les oreilles.
-        </li>
-        <li data-step="2">Ouvre lentement la bouche sur 3 secondes, ferme sur 3 secondes. Sens la traction axiale : tu décompresses l'espace articulaire.</li>
-        <li data-step="3">Sur les 30 dernières secondes, avec l'index de chaque main, masse le masséter (en avant de l'ATM) en petits cercles lents, de bas en haut, expirant à chaque friction.</li>
-      </ol>
-      <div class="highlight-box">⚡ Vérifiez : Aucune douleur — sensation de chaleur et de relâchement uniquement. Si claquement : exécutez lentement, sans forcer l'amplitude.</div>
-      <div class="objectives-grid">
-        <div class="objective">
-          <span class="objective-label">Fonctionnel</span>
-          <span class="objective-text">Réduire la compression discale, normaliser le trajet condylien</span>
-        </div>
-        <div class="objective">
-          <span class="objective-label">Esthétique</span>
-          <span class="objective-text">Relâcher l'hypertrophie des masséters — affinage du bas du visage</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- EX 2 -->
-  <div class="exercise-card">
-    <div class="card-header">
-      <div class="card-title-group">
-        <span class="card-num">Exercice 02</span>
-        <div class="card-title">Étirement Sous-Occipital & Réaxation Cervicale</div>
-      </div>
-      <div class="card-timer">
-        <span class="timer-value">45</span>
-        <span class="timer-unit">sec</span>
-      </div>
-    </div>
-    <div class="card-body">
-      <div class="card-targets">
-        <span class="target-tag">Sous-occipitaux</span>
-        <span class="target-tag">Nuque</span>
-        <span class="target-tag">Posture</span>
-      </div>
-      <div class="card-divider"></div>
-      <div class="instructions-title">▸ Protocole d'exécution</div>
-      <ol class="instruction-steps">
-        <li data-step="1">Assis ou debout, tête droite. Entrelace les doigts derrière la nuque, à la base du crâne (occiput).</li>
-        <li data-step="2">Effectue une légère traction vers le bas avec les mains — le menton se rentre doucement, la nuque s'allonge. Maintiens 15 sec en respiration nasale.</li>
-        <li data-step="3">Relâche. Répète 2 fois. Sens la décompression de C0–C2 et la réaxation de ta tête sur la colonne.</li>
-      </ol>
-      <div class="highlight-box">💡 Les sous-occipitaux sont directement co-innervés avec le muscle digastrique. Relâcher la nuque libère instantanément la tension mandibulaire.</div>
-      <div class="objectives-grid">
-        <div class="objective">
-          <span class="objective-label">Fonctionnel</span>
-          <span class="objective-text">Corriger l'antéposition de tête qui aggrave la rétrognathie posturale</span>
-        </div>
-        <div class="objective">
-          <span class="objective-label">Esthétique</span>
-          <span class="objective-text">Allonger le cou, améliorer le profil et la définition sous-mentonnière</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="reminder-strip">
-  <span class="reminder-icon">◈</span>
-  <p class="reminder-text"><strong>Vérifiez maintenant :</strong> Langue au palais · Dents écartées 1–2 mm · Respiration nasale. Si tu serres les dents → desserrer immédiatement.</p>
-</div>
-
-<!-- ======================================================
-     PHASE 2 : RÉÉDUCATION DE LA POSITION DE REPOS
-===================================================== -->
-<section class="section">
-  <div class="phase-header">
-    <div class="phase-number">02</div>
-    <div class="phase-info">
-      <span class="phase-label">Phase II</span>
-      <div class="phase-title">Reprogrammation de la Position de Repos Mandibulaire</div>
-      <span class="phase-duration">Durée : ~2 min · Objectif : encoder la posture neutre</span>
-    </div>
-  </div>
-
-  <!-- EX 3 -->
-  <div class="exercise-card">
-    <div class="card-header">
-      <div class="card-title-group">
-        <span class="card-num">Exercice 03</span>
-        <div class="card-title">Ancrage « N-Position » — Reprogrammation Neurale</div>
-      </div>
-      <div class="card-timer">
-        <span class="timer-value">60</span>
-        <span class="timer-unit">sec</span>
-      </div>
-    </div>
-    <div class="card-body">
-      <div class="card-targets">
-        <span class="target-tag">Ptérygoïdiens latéraux</span>
-        <span class="target-tag">Système nerveux</span>
-        <span class="target-tag">ATM</span>
-      </div>
-      <div class="card-divider"></div>
-      <div class="instructions-title">▸ Protocole d'exécution</div>
-      <ol class="instruction-steps">
-        <li data-step="1">Prononce lentement la lettre "N" : n… n… n… Tu sens où la langue touche le palais. C'est le point de contact exact.</li>
-        <li data-step="2">Depuis cette position N, laisse les dents s'écarter de 1–2 mm, les lèvres se joindre doucement. C'est la position de repos mandibulaire.</li>
-        <li data-step="3">Maintiens 60 secondes. Yeux fermés. Visualise la mâchoire centrée, symétrique, légèrement avancée. Respiration nasale, 4 temps inspiration / 6 temps expiration.</li>
-      </ol>
-      <div class="highlight-box">🎯 Objectif : encoder cette position dans le cortex moteur. Plus tu la pratiques consciemment, plus elle deviendra automatique 24h/24.</div>
-      <div class="objectives-grid">
-        <div class="objective">
-          <span class="objective-label">Fonctionnel</span>
-          <span class="objective-text">Repositionner le condyle en position centrée, neutraliser le bruxisme diurne</span>
-        </div>
-        <div class="objective">
-          <span class="objective-label">Esthétique</span>
-          <span class="objective-text">Avancer la mâchoire au repos, réduire le pli labial inférieur</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- EX 4 -->
-  <div class="exercise-card">
-    <div class="card-header">
-      <div class="card-title-group">
-        <span class="card-num">Exercice 04</span>
-        <div class="card-title">Propulsion Mandibulaire Contrôlée</div>
-      </div>
-      <div class="card-timer">
-        <span class="timer-value">45</span>
-        <span class="timer-unit">sec</span>
-      </div>
-    </div>
-    <div class="card-body">
-      <div class="card-targets">
-        <span class="target-tag">Ptérygoïdiens latéraux</span>
-        <span class="target-tag">ATM</span>
-        <span class="target-tag">Profil</span>
-      </div>
-      <div class="card-divider"></div>
-      <div class="instructions-title">▸ Protocole d'exécution</div>
-      <ol class="instruction-steps">
-        <li data-step="1">Depuis la position de repos N, avance doucement la mâchoire inférieure jusqu'à ce que les dents du bas soient légèrement devant les dents du haut. Maintiens 5 sec.</li>
-        <li data-step="2">Reviens lentement à la position neutre (jamais en arrière de la position N). Recommence 5 répétitions.</li>
-        <li data-step="3">Contrôle face au miroir : la ligne médiane des incisives doit rester alignée. Si elle dévie → ralentis le mouvement.</li>
-      </ol>
-      <div class="highlight-box">⚡ Important : Ce n'est PAS un exercice de force. C'est un exercice de contrôle moteur fin. Si tu ressens une douleur à l'ATM gauche → réduis l'amplitude de 50%.</div>
-      <div class="objectives-grid">
-        <div class="objective">
-          <span class="objective-label">Fonctionnel</span>
-          <span class="objective-text">Renforcer et coordonner les ptérygoïdiens latéraux, corriger la rétrognathie posturale</span>
-        </div>
-        <div class="objective">
-          <span class="objective-label">Esthétique</span>
-          <span class="objective-text">Avancer la silhouette mandibulaire, améliorer l'angle cervico-mentonnier</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ======================================================
-     PHASE 3 : RENFORCEMENT PLANCHER BUCCAL
-===================================================== -->
-<section class="section">
-  <div class="phase-header">
-    <div class="phase-number">03</div>
-    <div class="phase-info">
-      <span class="phase-label">Phase III</span>
-      <div class="phase-title">Renforcement du Plancher Buccal & Digastrique</div>
-      <span class="phase-duration">Durée : ~3 min · Objectif : tonicité, définition</span>
-    </div>
-  </div>
-
-  <!-- EX 5 -->
-  <div class="exercise-card">
-    <div class="card-header">
-      <div class="card-title-group">
-        <span class="card-num">Exercice 05</span>
-        <div class="card-title">Pression Linguale Isométrique Avancée</div>
-      </div>
-      <div class="card-timer">
-        <span class="timer-value">3×10</span>
-        <span class="timer-unit">sec</span>
-      </div>
-    </div>
-    <div class="card-body">
-      <div class="card-targets">
-        <span class="target-tag">Plancher buccal</span>
-        <span class="target-tag">Génioglosse</span>
-        <span class="target-tag">Mylo-hyoïdien</span>
-      </div>
-      <div class="card-divider"></div>
-      <div class="instructions-title">▸ Protocole d'exécution</div>
-      <ol class="instruction-steps">
-        <li data-step="1">Langue entière collée au palais dur (pas juste la pointe). Lèvres jointes, dents légèrement écartées.</li>
-        <li data-step="2">Aspire activement la langue vers le haut du palais en créant une pression de succion maximale. Tu dois sentir une contraction puissante sous le menton (plancher buccal).</li>
-        <li data-step="3">Maintiens 10 secondes à intensité maximale. Pose index et majeur sous le menton pour SENTIR la contraction. Répète 3 fois, 10 sec de repos entre chaque.</li>
-      </ol>
-      <div class="highlight-box">💡 Place ton index sous le menton : tu dois sentir la dureté du plancher buccal contracté. Si rien → tu ne presses pas assez fort.</div>
-      <div class="objectives-grid">
-        <div class="objective">
-          <span class="objective-label">Fonctionnel</span>
-          <span class="objective-text">Relever l'os hyoïde, stabiliser la posture mandibulaire</span>
-        </div>
-        <div class="objective">
-          <span class="objective-label">Esthétique</span>
-          <span class="objective-text">Définir et tonifier la région sous-mentonnière — angle cervical net</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- EX 6 -->
-  <div class="exercise-card">
-    <div class="card-header">
-      <div class="card-title-group">
-        <span class="card-num">Exercice 06</span>
-        <div class="card-title">Digastrique & Supra-Hyoïdien — Résistance Manuelle</div>
-      </div>
-      <div class="card-timer">
-        <span class="timer-value">3×8</span>
-        <span class="timer-unit">rép.</span>
-      </div>
-    </div>
-    <div class="card-body">
-      <div class="card-targets">
-        <span class="target-tag">Digastrique</span>
-        <span class="target-tag">Supra-hyoïdiens</span>
-        <span class="target-tag">Sous-mentonnier</span>
-      </div>
-      <div class="card-divider"></div>
-      <div class="instructions-title">▸ Protocole d'exécution</div>
-      <ol class="instruction-steps">
-        <li data-step="1">Place le poing fermé sous le menton, l'index touchant la peau. Applique une résistance modérée vers le haut (vers le palais).</li>
-        <li data-step="2">Contre cette résistance, tente d'ouvrir la bouche lentement (4 secondes) puis ferme (4 secondes). Le poing résiste sans bouger. Sens l'activation intense du plancher buccal.</li>
-        <li data-step="3">Réalise 8 répétitions, 3 séries. 10 secondes de repos. Langue au palais entre chaque répétition.</li>
-      </ol>
-      <div class="highlight-box">⚡ Vérifiez : Le cou ne doit pas se tendre. Shoulders basses. Seul le plancher buccal et la mâchoire travaillent.</div>
-      <div class="objectives-grid">
-        <div class="objective">
-          <span class="objective-label">Fonctionnel</span>
-          <span class="objective-text">Renforcer le contrôle de l'ouverture buccale, stabiliser l'ATM</span>
-        </div>
-        <div class="objective">
-          <span class="objective-label">Esthétique</span>
-          <span class="objective-text">Sculpter la région sous-mentonnière, affiner le double menton</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- EX 7 -->
-  <div class="exercise-card">
-    <div class="card-header">
-      <div class="card-title-group">
-        <span class="card-num">Exercice 07</span>
-        <div class="card-title">Mewing Actif — Onde Linguale de l'Avant vers l'Arrière</div>
-      </div>
-      <div class="card-timer">
-        <span class="timer-value">60</span>
-        <span class="timer-unit">sec</span>
-      </div>
-    </div>
-    <div class="card-body">
-      <div class="card-targets">
-        <span class="target-tag">Langue entière</span>
-        <span class="target-tag">Palais</span>
-        <span class="target-tag">Sutures crâniennes</span>
-      </div>
-      <div class="card-divider"></div>
-      <div class="instructions-title">▸ Protocole d'exécution</div>
-      <ol class="instruction-steps">
-        <li data-step="1">Langue collée au palais, pointe juste derrière les dents (pas dessus). Corps lingual au milieu du palais. Racine de la langue contre le palais mou. Pression uniforme, maximale.</li>
-        <li data-step="2">Chaque 5 secondes, effectue une onde de pression de l'avant vers l'arrière : pointe → corps → racine → retour. Mouvement lent, fluide, comme un péristaltisme inversé.</li>
-        <li data-step="3">Simultanément : dents légèrement écartées, lèvres jointes, respiration nasale. Maintiens 60 secondes continues.</li>
-      </ol>
-      <div class="highlight-box">🏛️ La pression linguale constante au palais est le seul stimulus mécanique capable de remodeler progressivement les structures osseuses de la face chez l'adulte.</div>
-      <div class="objectives-grid">
-        <div class="objective">
-          <span class="objective-label">Fonctionnel</span>
-          <span class="objective-text">Élargir l'arcade palatine, améliorer la voie aérienne nasale</span>
-        </div>
-        <div class="objective">
-          <span class="objective-label">Esthétique</span>
-          <span class="objective-text">Avancement facial global, pommettes plus hautes, profil amélioré</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="reminder-strip">
-  <span class="reminder-icon">◈</span>
-  <p class="reminder-text"><strong>Mi-séance :</strong> Inspect ton reflet. Tête droite, menton avancé, épaules basses. Tu sculptes — chaque seconde compte.</p>
-</div>
-
-<!-- ======================================================
-     PHASE 4 : RENFORCEMENT MASSÉTER & SYMÉTRIE
-===================================================== -->
-<section class="section">
-  <div class="phase-header">
-    <div class="phase-number">04</div>
-    <div class="phase-info">
-      <span class="phase-label">Phase IV</span>
-      <div class="phase-title">Renforcement Ciblé & Correction de la Symétrie</div>
-      <span class="phase-duration">Durée : ~2 min · Objectif : force, équilibre, définition</span>
-    </div>
-  </div>
-
-  <!-- EX 8 -->
-  <div class="exercise-card">
-    <div class="card-header">
-      <div class="card-title-group">
-        <span class="card-num">Exercice 08</span>
-        <div class="card-title">Mastication Isométrique Asymétrique</div>
-      </div>
-      <div class="card-timer">
-        <span class="timer-value">3×10</span>
-        <span class="timer-unit">sec</span>
-      </div>
-    </div>
-    <div class="card-body">
-      <div class="card-targets">
-        <span class="target-tag">Masséter droit</span>
-        <span class="target-tag">Temporal</span>
-        <span class="target-tag">Symétrie</span>
-      </div>
-      <div class="card-divider"></div>
-      <div class="instructions-title">▸ Protocole d'exécution</div>
-      <ol class="instruction-steps">
-        <li data-step="1">Place un rouleau de gaze ou un bouchon de liège entre les molaires du côté DROIT uniquement. Mords doucement (50% de force max) pendant 10 sec. Sens l'activation du masséter droit.</li>
-        <li data-step="2">Relâche 10 sec. Observe au miroir : le côté droit doit travailler en synergie, le côté gauche (ATM fragile) doit rester décompressé.</li>
-        <li data-step="3">3 séries de 10 sec. Langue au palais pendant le repos. Si ton côté gauche compense → repositionne-toi et reprends.</li>
-      </ol>
-      <div class="highlight-box">⚡ Exercice de RÉÉQUILIBRAGE : le côté droit doit rattraper le côté gauche en tonicité, sans surcharger l'ATM gauche déjà sous stress.</div>
-      <div class="objectives-grid">
-        <div class="objective">
-          <span class="objective-label">Fonctionnel</span>
-          <span class="objective-text">Rééquilibrer la force masticatoire, soulager l'ATM gauche</span>
-        </div>
-        <div class="objective">
-          <span class="objective-label">Esthétique</span>
-          <span class="objective-text">Corriger l'asymétrie faciale — symétrie mandibulaire visuelle</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- EX 9 -->
-  <div class="exercise-card">
-    <div class="card-header">
-      <div class="card-title-group">
-        <span class="card-num">Exercice 09</span>
-        <div class="card-title">Latérotrusion Contrôlée — Mobilité ATM Guidée</div>
-      </div>
-      <div class="card-timer">
-        <span class="timer-value">5×3</span>
-        <span class="timer-unit">rép.</span>
-      </div>
-    </div>
-    <div class="card-body">
-      <div class="card-targets">
-        <span class="target-tag">ATM bilatérale</span>
-        <span class="target-tag">Ptérygoïdien médial</span>
-        <span class="target-tag">Coordination</span>
-      </div>
-      <div class="card-divider"></div>
-      <div class="instructions-title">▸ Protocole d'exécution</div>
-      <ol class="instruction-steps">
-        <li data-step="1">Depuis la position N, déplace lentement la mâchoire vers la droite (3 sec), reviens au centre (3 sec), puis vers la gauche (3 sec). Amplitude : 30% du maximum.</li>
-        <li data-step="2">Réalise ce mouvement en regardant tes yeux dans le miroir (pas la mâchoire) : tu entraînes la proprioception croisée entre les ATM et le système visuel.</li>
-        <li data-step="3">5 allers-retours lents et fluides. Si tu sens un claquement côté gauche → réduis l'amplitude gauche, travaille surtout la latérotrusion droite.</li>
-      </ol>
-      <div class="highlight-box">💡 Ce mouvement en 3D mobilise le disque articulaire, prévient les adhérences et réentraîne le trajet normal du condyle gauche.</div>
-      <div class="objectives-grid">
-        <div class="objective">
-          <span class="objective-label">Fonctionnel</span>
-          <span class="objective-text">Rétablir le trajet condylien physiologique, lubrifier l'articulation</span>
-        </div>
-        <div class="objective">
-          <span class="objective-label">Esthétique</span>
-          <span class="objective-text">Équilibrer le tonus musculaire bilatéral — visage centré</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ======================================================
-     PHASE 5 : POSTURE GLOBALE & FERMETURE
-===================================================== -->
-<section class="section">
-  <div class="phase-header">
-    <div class="phase-number">05</div>
-    <div class="phase-info">
-      <span class="phase-label">Phase V</span>
-      <div class="phase-title">Intégration Posturale, Respiration & Visualisation</div>
-      <span class="phase-duration">Durée : ~2 min · Objectif : ancrer, programmer, clore</span>
-    </div>
-  </div>
-
-  <!-- EX 10 -->
-  <div class="exercise-card">
-    <div class="card-header">
-      <div class="card-title-group">
-        <span class="card-num">Exercice 10</span>
-        <div class="card-title">Extension Axiale Cervicale — « Marionnette Dorée »</div>
-      </div>
-      <div class="card-timer">
-        <span class="timer-value">60</span>
-        <span class="timer-unit">sec</span>
-      </div>
-    </div>
-    <div class="card-body">
-      <div class="card-targets">
-        <span class="target-tag">Colonne cervicale</span>
-        <span class="target-tag">Long du cou</span>
-        <span class="target-tag">Posture globale</span>
-      </div>
-      <div class="card-divider"></div>
-      <div class="instructions-title">▸ Protocole d'exécution</div>
-      <ol class="instruction-steps">
-        <li data-step="1">Visualise un fil d'or qui traverse ta colonne vertébrale du sacrum jusqu'au sommet du crâne. Ce fil te tire vers le haut sans effort — la colonne s'allonge naturellement.</li>
-        <li data-step="2">Rentre le menton horizontalement (pas vers le bas — horizontal). Sents tes vertèbres cervicales s'espacer. Les oreilles s'alignent sur les épaules.</li>
-        <li data-step="3">Maintiens cette position 60 secondes. Respiration : inspiration nasale 4 temps, expiration buccale 6 temps (seulement ici — bouche entrouverte). Palpe de ta main la tension des trapèzes : elle doit diminuer progressivement.</li>
-      </ol>
-      <div class="highlight-box">🏛️ La posture cervicale est le premier facteur de la qualité esthétique du visage en 3D. Un cou droit projette la mâchoire en avant et affine le profil sans chirurgie.</div>
-      <div class="objectives-grid">
-        <div class="objective">
-          <span class="objective-label">Fonctionnel</span>
-          <span class="objective-text">Neutraliser l'antéposition de tête, libérer les sous-occipitaux</span>
-        </div>
-        <div class="objective">
-          <span class="objective-label">Esthétique</span>
-          <span class="objective-text">Allonger le cou, définir l'angle menton-cou, améliorer le profil global</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- EX 11 -->
-  <div class="exercise-card">
-    <div class="card-header">
-      <div class="card-title-group">
-        <span class="card-num">Exercice 11</span>
-        <div class="card-title">Cohérence Cardiaque Naso-Mandibulaire</div>
-      </div>
-      <div class="card-timer">
-        <span class="timer-value">2</span>
-        <span class="timer-unit">min</span>
-      </div>
-    </div>
-    <div class="card-body">
-      <div class="card-targets">
-        <span class="target-tag">Système nerveux autonome</span>
-        <span class="target-tag">Bruxisme</span>
-        <span class="target-tag">ATM</span>
-      </div>
-      <div class="card-divider"></div>
-      <div class="breathing-indicator">
-        <div class="breathing-dot"></div>
-        Respiration guidée
-      </div>
-      <div class="instructions-title">▸ Protocole d'exécution</div>
-      <ol class="instruction-steps">
-        <li data-step="1">Position N. Langue au palais. Yeux fermés ou fixés sur ton reflet. Inspiration nasale : 5 secondes. Expiration nasale : 5 secondes. Cycle de 5/5.</li>
-        <li data-step="2">À chaque expiration : relâche consciemment la mâchoire (dents s'écartent légèrement), les épaules descendent, les masséters se décontractent. Scan corporel systématique.</li>
-        <li data-step="3">Après 4 cycles, effectue une légère propulsion mandibulaire et maintiens-la pendant 2 cycles respiratoires. Reviens en position N. Continue.</li>
-      </ol>
-      <div class="highlight-box">💡 La cohérence cardiaque active le nerf vague et inhibe directement les hypertonies musculaires — outil anti-bruxisme le plus puissant disponible sans médicament.</div>
-      <div class="objectives-grid">
-        <div class="objective">
-          <span class="objective-label">Fonctionnel</span>
-          <span class="objective-text">Désactiver le serrement diurne, réguler le tonus musculaire ATM</span>
-        </div>
-        <div class="objective">
-          <span class="objective-label">Esthétique</span>
-          <span class="objective-text">Réduire le stress facial, fluidifier les traits, encoder la posture de repos</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- EX 12 -->
-  <div class="exercise-card">
-    <div class="card-header">
-      <div class="card-title-group">
-        <span class="card-num">Exercice 12</span>
-        <div class="card-title">Ancrage Final — Visualisation de la Symétrie Parfaite</div>
-      </div>
-      <div class="card-timer">
-        <span class="timer-value">60</span>
-        <span class="timer-unit">sec</span>
-      </div>
-    </div>
-    <div class="card-body">
-      <div class="card-targets">
-        <span class="target-tag">Neuroplasticité</span>
-        <span class="target-tag">Image corporelle</span>
-        <span class="target-tag">Motivation</span>
-      </div>
-      <div class="card-divider"></div>
-      <div class="instructions-title">▸ Protocole d'exécution</div>
-      <ol class="instruction-steps">
-        <li data-step="1">Face au miroir, adopte la posture parfaite : extension axiale, mâchoire avancée en position N, langue au palais. Regarde-toi avec l'intention de quelqu'un qui sait exactement où il va.</li>
-        <li data-step="2">Visualise ton visage dans 6 mois : mâchoire définie, symétrique, menton présent, lèvres naturellement jointes, profil net. L'image est en haute définition, réelle, obtenue.</li>
-        <li data-step="3">Prononce intérieurement, ou à voix haute : « Ce visage est déjà en train d'émerger. Chaque soir, je le sculpte. » Maintiens la posture parfaite pendant 60 secondes complètes.</li>
-      </ol>
-      <div class="highlight-box">🔱 La visualisation active les mêmes circuits moteurs que l'exécution réelle. Tu ne rêves pas — tu préprogrammes ton système neuromusculaire à maintenir ces positions naturellement.</div>
-      <div class="objectives-grid">
-        <div class="objective">
-          <span class="objective-label">Fonctionnel</span>
-          <span class="objective-text">Renforcer la compliance et la régularité du protocole</span>
-        </div>
-        <div class="objective">
-          <span class="objective-label">Esthétique</span>
-          <span class="objective-text">Ancrer l'identité d'un visage harmonieux et défini comme réalité future certaine</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ======== VISUALIZATION BLOCK ======== -->
-<div class="visualization-block">
-  <div class="viz-ornament">✦ ✦ ✦</div>
-  <h2 class="viz-title">Méditation de Clôture</h2>
-  <p class="viz-text">
-    « Ton visage est une architecture. Chaque nuit, tu poses une brique de plus vers la structure que tu as choisie. Dans six mois, les os, les muscles et la posture s'seront restructurés autour de ta volonté. Ce n'est pas de la magie — c'est de la biomécanique appliquée avec régularité. »
-  </p>
-</div>
-
-<!-- ======== PROGRESSION ======== -->
-<section class="progress-section">
-  <div class="progress-header">
-    <div class="gold-line"></div>
-    <h2>Indicateurs de Progression — Semaine par Semaine</h2>
-    <div class="gold-line"></div>
-  </div>
-
-  <div class="milestones">
-    <div class="milestone">
-      <div class="milestone-week"><span class="wk">Sem.</span><span class="num">1–2</span></div>
-      <div class="milestone-connector"><div class="milestone-dot"></div><div class="milestone-line"></div></div>
-      <div class="milestone-content">
-        <div class="milestone-title">Prise de Conscience</div>
-        <p class="milestone-desc">Réduction de la fréquence des claquements ATM. Tu commences à sentir la position N naturellement en journée. Les tensions de nuque diminuent après les séances.</p>
-      </div>
+            <!-- Écran de Résultats -->
+            <div class="screen center-screen" id="result-screen">
+                <h2>Diagnostic Terminé</h2>
+                <div class="score-display" id="final-score">0%</div>
+                <div class="rank-display" id="final-rank">Rang: Inconnu</div>
+                <p>Les données ont été enregistrées dans le système de Gestion de Maintenance.</p>
+                <button class="btn-cyber" onclick="location.reload()">Réinitialiser le module</button>
+            </div>
+        </main>
     </div>
 
-    <div class="milestone">
-      <div class="milestone-week"><span class="wk">Sem.</span><span class="num">3–5</span></div>
-      <div class="milestone-connector"><div class="milestone-dot"></div><div class="milestone-line"></div></div>
-      <div class="milestone-content">
-        <div class="milestone-title">Activation Musculaire</div>
-        <p class="milestone-desc">Le plancher buccal contracté est facilement palpable. Les ptérygoïdiens latéraux s'activent en propulsion sans compensation cervicale. Le profil commence à évoluer visuellement.</p>
-      </div>
-    </div>
+    <!-- Extraction des données du QCM fournies (qcm_100_questions_maintenance.md) -->
+    <script id="raw-qcm-data" type="text/markdown">
+1. Selon la norme NF EN 13306, qu'est-ce que la maintenance ?
+A) Uniquement réparer les machines cassées
+B) L'ensemble des actions destinées à maintenir ou rétablir un bien dans un état spécifié
+C) Le nettoyage quotidien des sols de l'usine
+D) La gestion des achats de pièces détachées
 
-    <div class="milestone">
-      <div class="milestone-week"><span class="wk">Sem.</span><span class="num">6–9</span></div>
-      <div class="milestone-connector"><div class="milestone-dot"></div><div class="milestone-line"></div></div>
-      <div class="milestone-content">
-        <div class="milestone-title">Reprogrammation Posturale</div>
-        <p class="milestone-desc">La position de repos mandibulaire est intégrée au repos (sans effort conscient 50% du temps). La lèvre inférieure commence à se lisser. Angle cervico-mentonnier amélioré.</p>
-      </div>
-    </div>
+2. Qu'appelle-t-on la maintenance corrective ?
+A) Une intervention préventive planifiée
+B) Une action effectuée après la défaillance d'un bien
+C) Une modification pour améliorer la vitesse de la machine
+D) Le graissage systématique des paliers
 
-    <div class="milestone">
-      <div class="milestone-week"><span class="wk">Sem.</span><span class="num">10–16</span></div>
-      <div class="milestone-connector"><div class="milestone-dot"></div><div class="milestone-line"></div></div>
-      <div class="milestone-content">
-        <div class="milestone-title">Transformation Structurelle Initiale</div>
-        <p class="milestone-desc">Symétrie faciale améliorée, photographiable. Mâchoire visuellement plus définie. Les claquements ATM sont rares. Bruxisme diurne sous contrôle conscient quasi-permanent.</p>
-      </div>
-    </div>
+3. Qu'appelle-t-on la maintenance préventive systématique ?
+A) Une maintenance effectuée selon un échéancier (temps ou nombre d'heures)
+B) Une maintenance déclenchée suite à une alarme d'un capteur
+C) Une réparation d'urgence après une panne bloquante
+D) Une inspection visuelle sans critère prédéfini
 
-    <div class="milestone">
-      <div class="milestone-week"><span class="wk">Mois</span><span class="num">6</span></div>
-      <div class="milestone-connector"><div class="milestone-dot"></div></div>
-      <div class="milestone-content">
-        <div class="milestone-title">Excellence Atteinte</div>
-        <p class="milestone-desc">Visage harmonieux, mâchoire définie, profil transformé. Position N automatique 24h/24. Regard des autres modifié. Bilan photographique avant/après : la différence est indéniable.</p>
-      </div>
-    </div>
-  </div>
-</section>
+4. Qu'appelle-t-on la maintenance préventive conditionnelle ?
+A) Une maintenance basée sur l'état réel de fonctionnement de l'équipement (suivi de paramètres)
+B) Une maintenance réalisée obligatoirement tous les ans
+C) Une réparation de secours suite à une casse
+D) Une maintenance effectuée uniquement si le chef est d'accord
 
-<!-- ======== WARNING NOTE ======== -->
-<div class="warning-note">
-  Ce protocole est un programme de rééducation oro-faciale avancé. Il ne remplace pas l'avis d'un orthodontiste, chirurgien maxillo-facial ou kinésithérapeute spécialisé. En cas de douleur aiguë, d'aggravation des claquements ou de limitation de l'ouverture buccale, consultez un professionnel de santé.
-</div>
+5. À quoi sert principalement une GMAO (Gestion de Maintenance Assistée par Ordinateur) ?
+A) À rédiger les bulletins de paie des techniciens
+B) À gérer les interventions, les historiques, les stocks et les plannings de maintenance
+C) À piloter directement les moteurs de la chaîne de production
+D) À remplacer complètement les opérateurs sur le terrain
 
-<!-- ======== FOOTER ======== -->
-<footer class="footer">
-  <div class="footer-ornament">
-    <div class="footer-line"></div>
-    <span>✦</span>
-    <div class="footer-line right"></div>
-  </div>
-  <p class="footer-text">
-    <strong>PROTOCOLE EXCELLENCE</strong><br>
-    Symétrie Faciale & Définition Mandibulaire<br>
-    Programme Quotidien · 6 Mois · Niveau Avancé<br><br>
-    La régularité est ta seule obligation.<br>
-    Le résultat est ta seule récompense.
-  </p>
-</footer>
+6. Quel est le premier niveau de maintenance selon la norme ?
+A) Interventions simples par l'exploitant sur des éléments simples prévus à cet effet
+B) Dépannage par échange standard par des techniciens spécialisés
+C) Révisions générales en atelier central
+D) Conception de nouvelles machines
 
+7. Quel équipement est obligatoire pour vérifier l'absence de tension (VAT) avant d'intervenir sur un circuit électrique ?
+A) Un simple tournevis testeur lumineux
+B) Un multimètre universel non vérifié
+C) Un Vérificateur d'Absence de Tension (VAT) conforme et vérifié avant/après usage
+D) Vos mains gantées de laine
+
+8. Que signifie l'habilitation électrique "BS" ?
+A) Chargé de consignation
+B) Chargé d'intervention élémentaire (interventions simples de remplacement ou de raccordement)
+C) Chargé de travaux hors tension
+D) Concepteur de schémas électriques
+
+9. Quelle est la première étape réglementaire d'une consignation électrique ?
+A) La séparation (coupure effective des sources d'énergie)
+B) La condamnation
+C) La VAT
+D) La mise à la terre
+
+10. Que signifie le sigle EPI ?
+A) Équipement de Protection Individuelle
+B) Élément de Production Industrielle
+C) État de Panne Immédiate
+D) Énergie Potentielle Initiale
+
+11. Quel document écrit formalise l'autorisation de réaliser un travail de maintenance sur une installation à risque ?
+A) Un bon de commande client
+B) Un Permis de travail (ou permis de feu, d'intervenir)
+C) Une facture de sous-traitance
+D) Un plan de circulation des chariots
+
+12. Lors d'une prise de poste, que doit consulter en premier un opérateur de maintenance ?
+A) Le journal intime du chef d'équipe
+B) Le journal de bord ou les consignes de l'équipe précédente / le planning GMAO
+C) Les actualités sur internet
+D) Le catalogue des pièces de rechange
+
+13. Qu'est-ce qu'une "action corrective" suite à un incident ?
+A) Une action menée pour éliminer la cause d'une non-conformité constatée afin qu'elle ne se reproduise plus
+B) Le fait de cacher la panne sous un tapis
+C) L'augmentation de la cadence de production pour rattraper le retard
+D) Le remplacement du chef d'atelier
+
+14. En cas de départ de feu d'origine électrique sur une armoire, quel type d'extincteur NE faut-il SURTOUT PAS utiliser en premier ?
+A) Un extincteur à CO2 (neige carbonique)
+B) Un extincteur à eau (car l'eau est conductrice et présente un risque d'électrocution)
+C) Un extincteur à poudre
+D) Couper l'alimentation générale avant toute action
+
+15. Quelle est la couleur réglementaire des consignes de sécurité obligatoires (ex: porter les lunettes) ?
+A) Rond bleu avec pictogramme blanc
+B) Carré vert avec pictogramme blanc
+C) Triangle jaune avec bord noir
+D) Rond rouge barré
+
+16. Quel est le rôle d'un capteur de fin de course sur un automatisme ?
+A) De chauffer la pièce en fin de cycle
+B) De donner une information logique à l'automate sur la position d'un mobile (vérin, chariot)
+C) De freiner l'arbre moteur en urgence
+D) De mesurer le débit d'huile
+
+17. Comment qualifie-t-on une intervention réalisée immédiatement après une panne pour rétablir le fonctionnement ?
+A) Préventive
+B) Corrective (curative)
+C) Améliorative
+D) Palliative temporaire
+
+18. Qu'est-ce qu'un "défaut intermittent" ?
+A) Un défaut qui ne se produit jamais
+B) Un défaut qui apparaît de façon aléatoire et disparaît, rendant le diagnostic difficile
+C) Une panne définitive qui grille les fusibles
+D) Une coupure programmée par l'EDF
+
+19. Quel outil informatique permet de tracer l'historique d'une machine ?
+A) Un tableur papier ou une GMAO
+B) Un jeu vidéo de simulation
+C) Un lecteur de DVD
+D) Un traitement de texte simple sans sauvegarde
+
+20. Pourquoi est-il important de nettoyer sa zone de travail après une intervention de maintenance ?
+A) Pour le plaisir de passer le balai
+B) Pour éviter les risques de chute, de glissade (corps étrangers, huile) et de pollution
+C) Uniquement pour faire plaisir aux visiteurs
+D) Ce n'est pas important
+
+21. Quelle est la formule de la loi d'Ohm en électricité ?
+A) P = U x I
+B) U = R x I
+C) E = m x g x h
+D) F = p x S
+
+22. Dans un circuit électrique, à quoi sert un disjoncteur magnétothermique ?
+A) À amplifier le signal sonore
+B) À protéger les câbles et équipements contre les surcharges et les courts-circuits
+C) À stocker de l'électricité comme une batterie
+D) À transformer le courant alternatif en continu
+
+23. Quel appareil mesure l'intensité d'un courant électrique circulant dans un fil (sans forcément couper le fil si pince) ?
+A) Un voltmètre
+B) Une pince amèremétrique
+C) Un ohmmètre
+D) Un tachymètre
+
+24. Quelle est la principale caractéristique de l'air comprimé en pneumatique par rapport à l'hydraulique ?
+A) Il est totalement incompressible
+B) Il est compressible (effet "ressort")
+C) Il est conducteur d'électricité
+D) Il est visqueux comme de l'huile
+
+25. Quel composant produit l'air comprimé dans une installation industrielle ?
+A) Un vérin double effet
+B) Un compresseur d'air
+C) Un distributeur 5/2
+D) Un détendeur
+
+26. Quel composant prépare l'air comprimé (filtration, régulation de pression, lubrification) ?
+A) Le FRL (Filtre, Régulateur, Lubrificateur)
+B) Le moteur asynchrone
+C) La pompe à palettes
+D) Le manomètre
+
+27. Dans un circuit hydraulique, quel fluide est généralement utilisé ?
+A) De l'eau pure du robinet
+B) De l'huile minérale ou synthétique spéciale
+C) De l'air comprimé filtré
+D) De l'essence sans plomb
+
+28. Quel composant hydraulique génère le débit d'huile sous pression ?
+A) Le vérin
+B) Le réservoir
+C) La pompe hydraulique
+D) Le filtre de retour
+
+29. Quel est le rôle d'un limiteur de pression hydraulique ?
+A) Augmenter la vitesse du vérin indéfiniment
+B) Protéger le circuit des surpressions en dérivant l'excédent vers le réservoir
+C) Réchauffer l'huile en hiver
+D) Refroidir l'air ambiant
+
+30. Comment calcule-t-on la force théorique développée par un vérin hydraulique (Force = Pression x Section) ?
+A) F = P x S
+B) F = P / S
+C) F = S / P
+D) F = P + S
+
+31. Si la pression est en Bars et la section en cm², quelle est l'unité de la force obtenue avec F = P x S (en gros) ?
+A) En Newtons (approx. en multipliant par 10) ou daN
+B) En kilogrammes-mètre
+C) En Volts
+D) En Litres par minute
+
+32. À quoi sert un distributeur pneumatique ou hydraulique ?
+A) À orienter le flux du fluide pour commander le sens de mouvement des actionneurs (vérins, moteurs)
+B) À stocker de l'énergie électrique
+C) À mesurer la température de l'huile
+D) À filtrer les impuretés métalliques
+
+33. Qu'est-ce qu'un vérin double effet ?
+A) Un vérin qui n'a pas de tige
+B) Un vérin alimenté par l'huile ou l'air dans les deux sens pour sortir et rentrer commandé
+C) Un vérin qui casse systématiquement
+D) Un vérin qui fonctionne sans fluide
+
+34. Quel composant permet de régler la vitesse d'un vérin en limitant le débit d'huile ou d'air dans un sens ?
+A) Un limiteur de débit (ou régleur de débit)
+B) Un manomètre
+C) Un clapet anti-retour simple
+D) Un pressostat
+
+35. Qu'indique un manomètre branché sur un circuit hydraulique ?
+A) La température instantanée
+B) La pression du fluide au point de raccordement
+C) Le volume total d'huile dans le bac
+D) La vitesse de rotation de la pompe
+
+36. En électricité industrielle, quelle est la tension nominale standard d'un réseau triphasé usuel entre phases en France ?
+A) 12 Volts
+B) 24 Volts
+C) 400 Volts
+D) 23000 Volts
+
+37. Quel est le rôle de la borne de terre (symbole vert et jaune) sur une machine ?
+A) Transporter le courant de commande
+B) Évacuer les courants de défaut vers la terre pour protéger les personnes contre les contacts indirects
+C) Alimenter les voyants lumineux
+D) Améliorer le rendement du moteur
+
+38. Qu'est-ce qu'un court-circuit ?
+A) Une coupure franche d'un câble
+B) Une liaison directe accidentelle entre deux conducteurs de potentiels différents provoquant une forte intensité
+C) Un mauvais contact qui chauffe doucement
+D) Le fonctionnement normal d'un interrupteur
+
+39. Quel composant électrique transforme un signal alternatif en un autre signal alternatif de tension différente (ex: 400V vers 24V) ?
+A) Un redresseur
+B) Un transformateur
+C) Un condensateur
+D) Une résistance de chauffage
+
+40. Qu'est-ce qu'un contacteur électromagnétique ?
+A) Un interrupteur commandé à distance par un électro-aimant (bobine) pour commuter des puissances élevées
+B) Une pile au lithium
+C) Un fusible à haute capacité de rupture
+D) Un capteur de température inductif
+
+41. Que désigne la référence "M10" pour une vis mécanique ?
+A) Un diamètre nominal de filetage métrique de 10 mm
+B) Une longueur de 10 cm
+C) Une résistance de 10 tonnes
+D) Un pas de vis en pouces
+
+42. Quel outil à main permet de serrer un boulon au couple exact recommandé par le constructeur ?
+A) Une clé à molette
+B) Une clé dynamométrique
+C) Une pince multiprise
+D) Un marteau de caviste
+
+43. À quoi sert une gamme de démontage ?
+A) À acheter des pièces au meilleur prix
+B) À définir l'ordre chronologique et méthodique des opérations pour démonter un équipement sans l'endommager
+C) À nettoyer les pièces dans un bac de dégraissage
+D) À peindre la machine après réparation
+
+44. Quel est le rôle principal du lubrifiant (huile ou graisse) dans un mécanisme en mouvement ?
+A) Augmenter le frottement et la chaleur
+B) Réduire les frottements, l'usure, dissiper la chaleur et protéger contre la corrosion
+C) Freiner les pièces tournantes
+D) Colorer les pièces mécaniques
+
+45. Qu'est-ce qu'un roulement à billes rigides ?
+A) Un organe de guidage en rotation qui supporte des charges radiales (et un peu axiales) en réduisant les frottements
+B) Une roue dentée de transmission
+C) Un joint d'étanchéité tournant
+D) Un axe fixe sans mouvement
+
+46. Quel outil utilise-t-on de préférence pour extraire un roulement monté serré sur un arbre sans l'abîmer ?
+A) Un burin et un marteau lourd
+B) Un extracteur à griffes (arrache-roulement) ou une presse hydraulique
+C) Une meuleuse d'angle
+D) Une pince coupante
+
+47. Qu'est-ce qu'une clavette insérée dans un arbre et un moyeu de poulie ?
+A) Une vis de fixation cassée
+B) Un élément mécanique assurant la liaison complète en rotation (transmission du couple)
+C) Un ressort de rappel
+D) Un bouchon de vidange
+
+48. En soudage à l'arc (MMA - Manuel Metal Arc), à quoi sert l'enrobage de l'électrode en fusible ?
+A) À alourdir l'électrode
+B) À fondre pour former un gaz de protection et un laitier protégeant le bain de fusion de l'oxygène de l'air
+C) À colorer la soudure en bleu
+D) À isoler électriquement le soudeur
+
+49. Quel EPI est strictement indispensable pour protéger les yeux et le visage lors d'une soudure à l'arc ?
+A) Des lunettes de soleil de plage
+B) Un masque de soudure équipé d'un verre filtrant adapté (teinte adéquate)
+C) Une simple visière en plastique transparent
+D) Aucun si on ferme les yeux
+
+50. Qu'appelle-t-on un accouplement élastique entre deux arbres (moteur et machine) ?
+A) Un tube rigide en acier soudé
+B) Un dispositif transmettant le couple tout en absorbant de petits désalignements et en filtrant les vibrations
+C) Un frein à tambour d'urgence
+D) Une courroie plate crantée
+
+51. Quelle est la fonction d'une goupille élastique (mécanindus) ?
+A) Maintenir des pièces en position et éviter le desserrage ou le démontage intempestif d'axes
+B) Transmettre toute la puissance d'un moteur diesel
+C) Conduire l'électricité haute tension
+D) Filtrer l'huile hydraulique
+
+52. Qu'est-ce qu'un joint torique (O-ring) ?
+A) Une bague métallique pour roulement
+B) Un anneau en élastomère (caoutchouc) à section ronde servant à assurer l'étanchéité statique ou dynamique
+C) Un écrou de sécurité indesserrable
+D) Une rondelle d'aplatissement
+
+53. Quel est l'effet d'une tension excessive sur une courroie trapézoïdale ?
+A) La courroie patine et patine sans fin
+B) Une usure prématurée des roulements des arbres et une rupture rapide de la courroie
+C) Une augmentation du rendement électrique du moteur
+D) Aucun effet néfaste
+
+54. Comment vérifie-t-on l'alignement de deux poulies reliées par des courroies ?
+A) À l'œil nu sans aucun outil
+B) À l'aide d'une règle, d'un cordeau ou d'un laser d'alignement de poulies
+C) En mesurant la température des courroies en marche
+D) En écoutant le bruit du moteur
+
+55. Qu'est-ce qu'un taraud ?
+A) Un outil de coupe servant à usiner un filetage intérieur (taraudage) dans un avant-trou
+B) Un outil pour percer du bois
+C) Une clé plate pour boulons de 13
+D) Un maillet en caoutchouc
+
+56. Qu'est-ce qu'une filière ?
+A) Un outil servant à réaliser un filetage extérieur (sur une tige filetée ou un axe)
+B) Un outil pour mesurer les diamètres intérieurs
+C) Un filtre à air comprimé
+D) Un type de roulement à rouleaux
+
+57. Quel type de lime utilise-t-on pour dégrossir rapidement une pièce en acier tendre ?
+A) Une lime douce (finition)
+B) Une lime bâtarde (taille grosse/moyenne)
+C) Du papier de verre fin
+D) Une râpe à bois
+
+58. Pourquoi nettoie-t-on et dégraisse-t-on les pièces avant un collage technique ou une soudure ?
+A) Pour que la pièce brille dans l'atelier
+B) Pour éliminer les impuretés, graisses et oxydes qui nuiraient à l'adhérence ou à la qualité du cordon
+C) Pour refroidir le métal
+D) Ce n'est pas nécessaire
+
+59. Quel est le risque principal lors de l'utilisation d'une meuleuse d'angle (disqueuse) sans protection ?
+A) Une surconsommation d'électricité
+B) Des projections de particules incandescentes, l'éclatement du disque, des coupures ou atteintes oculaires graves
+C) Un bruit agréable
+D) La baisse de la tension secteur
+
+60. Qu'est-ce qu'un ajustement serré (ex: H7/p6) en mécanique ?
+A) Un montage qui nécessite un effort (presse ou chaud/froid) car l'arbre est plus grand ou l'intervalle est serré
+B) Un montage avec beaucoup de jeu où la pièce bouge librement à la main
+C) Un filetage à pas fin
+D) Une courroie détendue
+
+61. Lors d'une ronde de surveillance préventive, vous constatez qu'un réducteur de vitesse émet un bruit anormal et chauffe anormalement. Que devez-vous faire en premier ?
+A) Ignorer le bruit si la machine tourne encore
+B) Noter l'anomalie, en informer le responsable et consigner/analyser avant la panne franche
+C) Verser de l'eau froide directement sur le réducteur en marche
+D) Augmenter la charge de la machine
+
+62. Un opérateur vous signale un bourrage régulier sur un convoyeur. Quelle est votre démarche de diagnostic méthodique ?
+A) Frapper le convoyeur avec une massue jusqu'à ce que ça passe
+B) Observer le phénomène, interroger l'opérateur, vérifier les capteurs, la tension de la bande et les guidages
+C) Débrancher définitivement le convoyeur
+D) Changer le moteur sans regarder
+
+63. Après avoir changé un composant électrique défectueux sur une machine, que devez-vous faire avant de prononcer la remise en service ?
+A) Quitter l'atelier directement
+B) Retirer les consignations, s'assurer que personne n'est dans la zone dangereuse, et effectuer un essai de fonctionnement en sécurité
+C) Laisser les outils sur l'armoire électrique
+D) Cacher la vieille pièce dans la poubelle
+
+64. Vous devez intervenir sur une armoire électrique. Quelles sont les 5 étapes clés de la consignation selon la norme NF C 18-510 ?
+A) 1. Séparation - 2. Condamnation - 3. Identification - 4. VAT - 5. Mise à la terre et en court-circuit
+B) 1. Nettoyage - 2. Graissage - 3. Peinture - 4. Serrage - 5. Essai
+C) 1. Couper le disjoncteur - 2. Ouvrir la porte - 3. Toucher les fils - 4. Réparer - 5. Refermer
+D) 1. Informer le client - 2. Boire un café - 3. Travailler - 4. Partir - 5. Facturer
+
+65. Qu'est-ce qu'une intervention curative palliative ?
+A) Une réparation provisoire permettant de redémarrer rapidement la production en attendant une intervention définitive ultérieure
+B) Une révision complète décennale de la machine
+C) Un graissage préventif hebdomadaire
+D) L'achat d'une nouvelle machine neuve
+
+66. Qu'est-ce qu'une intervention curative définitive (réparatrice) ?
+A) Une solution de fortune avec du fil de fer
+B) Une réparation qui remet le bien dans son état initial ou conforme sans nécessiter d'autre intervention corrective immédiate
+C) L'arrêt définitif de l'usine
+D) Un simple réglage de capteur
+
+67. Pourquoi consigne-t-on mécaniquement et électriquement un équipement avant une intervention lourde sur un organe en mouvement ?
+A) Pour empêcher tout redémarrage intempestif ou toute énergie résiduelle de blesser l'intervenant
+B) Pour consommer moins d'énergie
+C) Pour que la machine soit plus propre
+D) Ce n'est pas obligatoire si on fait vite
+
+68. Comment réagir face à une fuite d'huile hydraulique importante sur le sol d'un atelier ?
+A) Laisser couler, cela lubrifiera le sol
+B) Sécuriser la zone (risque de glissade), absorber immédiatement l'huile avec un produit absorbant adapté et traiter la cause de la fuite
+C) Mettre un carton par-dessus et l'oublier
+D) Demander aux opérateurs de sauter par-dessus
+
+69. Quel est l'intérêt d'utiliser une gamme d'intervention ou une fiche de travail de maintenance ?
+A) Avoir de la lecture pendant les pauses
+B) Suivre une procédure standardisée, ne rien oublier, garantir la sécurité et la qualité de l'intervention
+C) Ralentir volontairement le travail
+D) Remplacer les manuels constructeurs
+
+70. Lors d'un diagnostic sur un vérin qui ne sort pas, vous mesurez la tension sur la bobine et entendez le "clic", mais l'huile ne coule pas. Cause probable ?
+A) Le vérin est branché sur le secteur 230V
+B) Le tiroir du distributeur est grippé, la commande manuelle est bloquée ou l'alimentation principale hydraulique est coupée
+C) La température de la pièce est trop basse
+D) Le câble électrique de la bobine est trop court
+
+71. En fin d'intervention, que devez-vous impérativement saisir dans la GMAO ?
+A) Le résumé de l'intervention, le temps passé, les pièces consommées et le statut de la machine
+B) Vos notes de frais de restaurant
+C) La météo du jour
+D) Rien du tout, le travail est fait
+
+72. Qu'est-ce qu'un "plan de prévention" ?
+A) Un document établi conjointement entre l'entreprise utilisatrice et l'entreprise extérieure pour prévenir les risques liés à la coactivité
+B) Un plan d'évacuation en cas d'incendie uniquement pour le personnel interne
+C) Un plan architectural des bureaux
+D) Un planning de vacances des techniciens
+
+73. Qu'est-ce qu'un "quasi-accident" (presqu'accident / unsafe act) ?
+A) Un accident grave avec hospitalisation
+B) Un événement n'ayant pas entraîné de dommage corporel ou matériel mais qui aurait pu en causer dans de légères variations de circonstances
+C) Une panne de réveil le matin
+D) Un défaut de fabrication sur une pièce
+
+74. Pourquoi est-il indispensable de porter des chaussures de sécurité (embout acier, semelle anti-perforation) en atelier ?
+A) Pour avoir un style professionnel
+B) Pour protéger les pieds contre la chute d'objets lourds, les chocs et la perforation par des copeaux ou des pointes
+C) Pour courir plus vite dans les couloirs
+D) Ce n'est pas obligatoire si on fait attention
+
+75. Quel est l'objectif d'une analyse des causes de panne (ex: méthode des 5 Pourquoi) ?
+A) Trouver un coupable à blâmer
+B) Identifier la cause racine d'une défaillance pour mettre en place une action corrective définitive évitant la récidive
+C) Remplir des feuilles de papier pour le chef
+D) Ralentir la production
+
+76. Si un moteur électrique grogne, ne démarre pas et chauffe rapidement en marche, cause très fréquente en triphasé ?
+A) Une surtension générale sur le réseau
+B) Une coupure d'une phase (marche sur 2 phases) ou un blocage mécanique de l'arbre
+C) Une inversion de la couleur de la carrosserie
+D) Un excès d'huile dans le moteur
+
+77. Qu'est-ce qu'un disjoncteur moteur thermique (relais thermique) protège spécifiquement ?
+A) Contre les courts-circuits violents
+B) Contre les surcharges prolongées (échauffement anormal du moteur)
+C) Contre la foudre
+D) Contre les baisses de tension atmosphérique
+
+78. Quel est le rôle d'un filtre à air sur une machine pneumatique ?
+A) Refroidir l'atelier
+B) Retenir les impuretés solides et l'eau condensée pour protéger les composants aval (distributeurs, vérins)
+C) Augmenter la pression de l'air
+D) Rendre l'air respirable pour les opérateurs
+
+79. Qu'est-ce qu'un indicateur de colmatage sur un filtre à huile ou à air ?
+A) Un voyant qui indique que le filtre est propre et neuf
+B) Un dispositif visuel ou électrique signalant que l'élément filtrant est encrassé et qu'il faut le remplacer
+C) Un compteur de pièces produites
+D) Une alarme de température d'huile
+
+80. Pourquoi ne doit-on jamais shunter une sécurité (ex: interrupteur de verrouillage de carter) sur une machine en production ?
+A) Parce que c'est interdit par la loi et que cela expose l'opérateur à un risque mortel de blessure ou d'écrasement
+B) Parce que ça consomme plus d'électricité
+C) Uniquement le vendredi après-midi
+D) Parce que le contrôleur technique va le voir
+
+81. Qu'est-ce qu'un capteur inductif ?
+A) Un capteur qui détecte sans contact la présence d'objets métalliques grâce à un champ magnétique alternatif
+B) Un capteur qui mesure la température de l'eau
+C) Un capteur qui pèse des charges lourdes
+D) Un capteur qui détecte la lumière du soleil
+
+82. Qu'est-ce qu'un capteur optique (cellule photoélectrique) ?
+A) Un capteur qui détecte la présence d'objets (métalliques ou non) par interruption ou réflexion d'un faisceau lumineux
+B) Un outil pour souder les câbles optiques
+C) Une loupe de lecture pour schémas
+D) Un système d'éclairage de secours
+
+83. Comment appelle-t-on le document technique fourni par le constructeur qui liste l'ensemble des pièces détachées avec leurs vues ?
+A) Le catalogue de pièces de rechange (vue éclatée / nomenclature)
+B) Le roman de la machine
+C) Le bilan comptable de l'entreprise
+D) La facture d'achat
+
+84. Quel est le rôle d'un réducteur de vitesse à engrenages ou à vis sans fin couplé à un moteur électrique ?
+A) Augmenter la vitesse et diminuer le couple
+B) Diminuer la vitesse de rotation tout en multipliant le couple disponible sur l'arbre de sortie
+C) Transformer le courant alternatif en continu
+D) Refroidir l'huile du moteur
+
+85. Qu'est-ce qu'un accouplement mécanique à déformation élastique (type Rotex ou FCL) ?
+A) Un accouplement qui absorbe les chocs et les défauts d'alignement entre deux arbres grâce à un élément souple en élastomère
+B) Un tube en caoutchouc plein
+C) Un frein d'urgence magnétique
+D) Une courroie trapézoïdale
+
+86. Quel est l'effet d'une cavitation dans une pompe hydraulique ?
+A) Un fonctionnement très silencieux et un meilleur rendement
+B) La formation et l'implosion de bulles de vapeur destructrices provoquant du bruit, des vibrations et l'érosion rapide des composants internes
+C) Le refroidissement instantané de l'huile
+D) L'augmentation de la viscosité de l'huile
+
+87. Pourquoi vérifie-t-on régulièrement le niveau d'huile d'un réducteur ou d'une centrale hydraulique ?
+A) Pour voir si la couleur est jolie
+B) Pour s'assurer qu'il n'y a pas de fuite et que la lubrification et le refroidissement sont garantis
+C) Pour vider l'excédent d'eau de pluie
+D) Ce n'est pas nécessaire si la machine ne fait pas de bruit
+
+88. Qu'est-ce qu'une vanne d'isolement sur un réseau hydraulique ou pneumatique ?
+A) Un robinet qui permet d'isoler une partie du circuit pour intervenir en sécurité sans vider toute l'installation
+B) Un limiteur de pression de sécurité
+C) Un détendeur automatique
+D) Un manomètre de contrôle
+
+89. Quelle est la signification d'un voyant rouge clignotant sur un pupitre de commande de machine ?
+A) Tout va bien, la production bat son plein
+B) Un défaut critique ou une alarme de sécurité est active, nécessitant une attention immédiate ou un arrêt d'urgence
+C) Il faut changer l'ampoule du voyant
+D) C'est l'heure de la pause café
+
+90. Qu'est-ce qu'un schéma cinématique ?
+A) Un schéma électrique de commande
+B) Un schéma représentant les liaisons mécaniques et les mouvements des différents solides d'un mécanisme
+C) Un plan d'implantation des bâtiments de l'usine
+D) Un organigramme des salaires
+
+91. Quel est l'intérêt d'utiliser une clé dynamométrique par rapport à une clé standard ?
+A) Elle est plus légère
+B) Elle garantit un serrage au couple préconisé, évitant le sous-serrage ou le sur-serrage
+C) Elle permet de visser deux fois plus vite
+D) Elle ne sert à rien de particulier
+
+92. Qu'est-ce qu'un réarmement manuel d'une sécurité (ex: coup de poing d'arrêt d'urgence) ?
+A) Le fait que la machine redémarre toute seule après la panne
+B) Une action volontaire humaine indispensable après élimination du danger pour autoriser le redémarrage sécurisé
+C) Un bouton pour allumer la lumière de l'atelier
+D) Le redémarrage du système informatique central
+
+93. Quel est le principal danger d'un flexible hydraulique sous pression endommagé ou percé d'un micro-trou ?
+A) Un risque d'injection de fluide sous haute pression à travers la peau et de projection d'huile chaude
+B) Une simple baisse de la facture d'électricité
+C) Un risque de gel de l'huile
+D) Aucun danger si on ne touche pas
+
+94. Pourquoi est-il interdit de porter des bagues, des bracelets ou des cheveux longs non attachés à proximité d'arbres tournants ?
+A) Pour des raisons esthétiques
+B) À cause du risque d'accrochage ou d'entraînement ("effet hampe") provoquant des mutilations ou des accidents graves
+C) Pour ne pas abîmer les bijoux
+D) C'est autorisé si on signe une décharge
+
+95. Qu'est-ce qu'un schéma unifilaire en électricité ?
+A) Un schéma qui représente un ensemble de conducteurs ou de phases par un seul trait, simplifiant la lecture
+B) Un schéma avec un seul fil électrique dans toute l'usine
+C) Un circuit imprimé miniature
+D) Un câble téléphonique
+
+96. Qu'est-ce qu'un entretien de niveau 2 (selon la norme) ?
+A) Des dépannages mineurs par échange standard ou des opérations simples de maintenance préventive par un opérateur habilité
+B) La reconstruction totale de la machine en usine externe
+C) Le nettoyage des vitres du bureau
+D) L'achat de la machine
+
+97. Qu'est-ce qu'une "fiche suiveuse" associée à une pièce en réparation ou à une machine ?
+A) Un document qui accompagne la pièce ou l'équipement et trace toutes les opérations réalisées dessus au fil du temps
+B) Une application de géolocalisation des opérateurs
+C) Un plan de vol des pièces détachées
+D) Une liste de courses pour la cantine
+
+98. Quel est le rôle d'un pressostat dans un système hydraulique ou pneumatique ?
+A) Mesurer la température de l'huile
+B) Émettre un signal électrique lorsque la pression atteint un seuil préréglé (sécurité ou information de cycle)
+C) Réguler le débit d'air
+D) Filtrer les impuretés
+
+99. Pourquoi réalise-t-on un essai à vide (sans matière) après une intervention de maintenance lourde ?
+A) Pour consommer de l'électricité inutilement
+B) Pour valider le bon fonctionnement mécanique, électrique et les sécurités de la machine avant d'engager la production
+C) Pour faire patienter les opérateurs
+D) Ce n'est jamais obligatoire
+
+100. Quel est l'état d'esprit fondamental d'un bon opérateur de maintenance en matière de sécurité ?
+A) La vitesse d'exécution prime sur tout le reste
+B) La sécurité d'abord : ne jamais improviser, respecter les consignes, porter ses EPI, consigner rigoureusement et signaler
+C) Cacher les petits dysfonctionnements pour ne pas ennuyer le chef
+D) Attendre que l'accident arrive pour agir
+    </script>
+
+    <script>
+        // Logique Système QCM
+        const rawText = document.getElementById('raw-qcm-data').textContent;
+        const questionsList = [];
+        let currentIndex = 0;
+        let score = 0;
+
+        // Matrice secrète des réponses validées par l'Intelligence Artificielle
+        const matrixAnswers = 
+            "BBAABACBBA" + "BBABABBBAB" + "BBBBBABCBA" + "AABABCBBBA" + "ABBBBABBBB" + 
+            "ABBBAABBBA" + "BBBAABABBB" + "AABBBBBBBA" + "AAABABABBB" + "BBABAAABBB";
+
+        const letterMap = { 'A': 0, 'B': 1, 'C': 2, 'D': 3 };
+
+        // Parseur du texte Brut vers un Objet structuré
+        function parseQCM() {
+            const lines = rawText.split('\n');
+            let currentQ = null;
+
+            for (let line of lines) {
+                line = line.trim();
+                if (/^\d+\./.test(line)) {
+                    if (currentQ) questionsList.push(currentQ);
+                    currentQ = { text: line, options: [], correct: -1 };
+                } else if (/^[A-D]\)/.test(line) && currentQ) {
+                    currentQ.options.push(line);
+                }
+            }
+            if (currentQ) questionsList.push(currentQ);
+
+            // Assigner les réponses correctes depuis la Matrice
+            questionsList.forEach((q, idx) => {
+                if(idx < matrixAnswers.length) {
+                    q.correct = letterMap[matrixAnswers[idx]];
+                }
+            });
+        }
+
+        // Navigation entre les écrans
+        function switchScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        function startQuiz() {
+            parseQCM();
+            switchScreen('quiz-screen');
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const q = questionsList[currentIndex];
+            document.getElementById('question-text').innerText = q.text;
+            
+            const grid = document.getElementById('options-grid');
+            grid.innerHTML = ''; // Clear previous
+
+            q.options.forEach((optText, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = optText;
+                btn.onclick = () => selectAnswer(i, btn);
+                grid.appendChild(btn);
+            });
+
+            document.getElementById('next-btn').disabled = true;
+            document.getElementById('next-btn').style.opacity = '0';
+            updateHUD();
+        }
+
+        function selectAnswer(selectedIndex, selectedBtn) {
+            const q = questionsList[currentIndex];
+            const buttons = document.querySelectorAll('.option-btn');
+            
+            // Disable tous les boutons après le clic
+            buttons.forEach(b => b.disabled = true);
+
+            // Vérifier réponse
+            if (selectedIndex === q.correct) {
+                selectedBtn.classList.add('correct');
+                score++;
+            } else {
+                selectedBtn.classList.add('wrong');
+                // Surligner la bonne réponse en vert
+                if(buttons[q.correct]) buttons[q.correct].classList.add('correct');
+            }
+
+            // Afficher le bouton "Suivant"
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.disabled = false;
+            nextBtn.style.opacity = '1';
+        }
+
+        function nextQuestion() {
+            currentIndex++;
+            if (currentIndex < questionsList.length) {
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function updateHUD() {
+            const progress = (currentIndex / questionsList.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progress}%`;
+            document.getElementById('stats-display').innerText = `${currentIndex + 1} / ${questionsList.length}`;
+        }
+
+        function showResults() {
+            switchScreen('result-screen');
+            document.getElementById('progress-bar').style.width = `100%`;
+            document.getElementById('stats-display').innerText = `${questionsList.length} / ${questionsList.length}`;
+            
+            const percent = Math.round((score / questionsList.length) * 100);
+            document.getElementById('final-score').innerText = `${percent}%`;
+
+            let rank = "";
+            let color = "";
+            if (percent < 50) { rank = "Technicien Débutant"; color = "var(--neon-red)"; }
+            else if (percent < 75) { rank = "Opérateur Confirmé"; color = "var(--neon-cyan)"; }
+            else if (percent < 90) { rank = "Expert en Maintenance"; color = "var(--neon-green)"; }
+            else { rank = "Maître Cyber-Ingénieur"; color = "var(--neon-magenta)"; }
+
+            const rankEl = document.getElementById('final-rank');
+            rankEl.innerText = `Rang: ${rank}`;
+            rankEl.style.color = color;
+            rankEl.style.textShadow = `0 0 15px ${color}`;
+        }
+    </script>
 </body>
 </html>
